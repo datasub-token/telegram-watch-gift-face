@@ -1,0 +1,2955 @@
+diff --git a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/API/TDLibApi.swift b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/API/TDLibApi.swift
+index 3104fce156..f52b856af6 100644
+--- a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/API/TDLibApi.swift
++++ b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/API/TDLibApi.swift
+@@ -707,6 +707,132 @@ public class TDLibApi {
+         return try await self.run(query: query)
+     }
+ 
++    /// Returns gifts received by the given user or chat
++    /// - Parameter businessConnectionId: Unique identifier of business connection on behalf of which to send the request; for bots only
++    /// - Parameter collectionId: Pass collection identifier to get gifts only from the specified collection; pass 0 to get gifts regardless of collections
++    /// - Parameter excludeHosted: Pass true to exclude gifts that are just hosted and are not owned by the owner
++    /// - Parameter excludeNonUpgradable: Pass true to exclude gifts that can be purchased limited number of times and can't be upgraded
++    /// - Parameter excludeSaved: Pass true to exclude gifts that are saved to the chat's profile page. Always false for gifts received by other users and channel chats without can_post_messages administrator right
++    /// - Parameter excludeUnlimited: Pass true to exclude gifts that can be purchased unlimited number of times
++    /// - Parameter excludeUnsaved: Pass true to exclude gifts that aren't saved to the chat's profile page. Always true for gifts received by other users and channel chats without can_post_messages administrator right
++    /// - Parameter excludeUpgradable: Pass true to exclude gifts that can be purchased limited number of times and can be upgraded
++    /// - Parameter excludeUpgraded: Pass true to exclude upgraded gifts
++    /// - Parameter excludeWithoutColors: Pass true to exclude gifts that can't be used in setUpgradedGiftColors
++    /// - Parameter limit: The maximum number of gifts to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
++    /// - Parameter offset: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
++    /// - Parameter ownerId: Identifier of the gift receiver
++    /// - Parameter sortByPrice: Pass true to sort results by gift price instead of send date
++    /// - Returns: Gifts received by the given user or chat
++    public final func getReceivedGifts(
++        businessConnectionId: String?,
++        collectionId: Int?,
++        excludeHosted: Bool?,
++        excludeNonUpgradable: Bool?,
++        excludeSaved: Bool?,
++        excludeUnlimited: Bool?,
++        excludeUnsaved: Bool?,
++        excludeUpgradable: Bool?,
++        excludeUpgraded: Bool?,
++        excludeWithoutColors: Bool?,
++        limit: Int?,
++        offset: String?,
++        ownerId: MessageSender?,
++        sortByPrice: Bool?,
++        completion: @escaping (Result<ReceivedGifts, Swift.Error>) -> Void
++    ) throws {
++        let query = GetReceivedGifts(
++            businessConnectionId: businessConnectionId,
++            collectionId: collectionId,
++            excludeHosted: excludeHosted,
++            excludeNonUpgradable: excludeNonUpgradable,
++            excludeSaved: excludeSaved,
++            excludeUnlimited: excludeUnlimited,
++            excludeUnsaved: excludeUnsaved,
++            excludeUpgradable: excludeUpgradable,
++            excludeUpgraded: excludeUpgraded,
++            excludeWithoutColors: excludeWithoutColors,
++            limit: limit,
++            offset: offset,
++            ownerId: ownerId,
++            sortByPrice: sortByPrice
++        )
++        self.run(query: query, completion: completion)
++    }
++
++    /// Returns gifts received by the given user or chat
++    /// - Parameter businessConnectionId: Unique identifier of business connection on behalf of which to send the request; for bots only
++    /// - Parameter collectionId: Pass collection identifier to get gifts only from the specified collection; pass 0 to get gifts regardless of collections
++    /// - Parameter excludeHosted: Pass true to exclude gifts that are just hosted and are not owned by the owner
++    /// - Parameter excludeNonUpgradable: Pass true to exclude gifts that can be purchased limited number of times and can't be upgraded
++    /// - Parameter excludeSaved: Pass true to exclude gifts that are saved to the chat's profile page. Always false for gifts received by other users and channel chats without can_post_messages administrator right
++    /// - Parameter excludeUnlimited: Pass true to exclude gifts that can be purchased unlimited number of times
++    /// - Parameter excludeUnsaved: Pass true to exclude gifts that aren't saved to the chat's profile page. Always true for gifts received by other users and channel chats without can_post_messages administrator right
++    /// - Parameter excludeUpgradable: Pass true to exclude gifts that can be purchased limited number of times and can be upgraded
++    /// - Parameter excludeUpgraded: Pass true to exclude upgraded gifts
++    /// - Parameter excludeWithoutColors: Pass true to exclude gifts that can't be used in setUpgradedGiftColors
++    /// - Parameter limit: The maximum number of gifts to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
++    /// - Parameter offset: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
++    /// - Parameter ownerId: Identifier of the gift receiver
++    /// - Parameter sortByPrice: Pass true to sort results by gift price instead of send date
++    /// - Returns: Gifts received by the given user or chat
++    @available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
++    public final func getReceivedGifts(
++        businessConnectionId: String?,
++        collectionId: Int?,
++        excludeHosted: Bool?,
++        excludeNonUpgradable: Bool?,
++        excludeSaved: Bool?,
++        excludeUnlimited: Bool?,
++        excludeUnsaved: Bool?,
++        excludeUpgradable: Bool?,
++        excludeUpgraded: Bool?,
++        excludeWithoutColors: Bool?,
++        limit: Int?,
++        offset: String?,
++        ownerId: MessageSender?,
++        sortByPrice: Bool?
++    ) async throws -> ReceivedGifts {
++        let query = GetReceivedGifts(
++            businessConnectionId: businessConnectionId,
++            collectionId: collectionId,
++            excludeHosted: excludeHosted,
++            excludeNonUpgradable: excludeNonUpgradable,
++            excludeSaved: excludeSaved,
++            excludeUnlimited: excludeUnlimited,
++            excludeUnsaved: excludeUnsaved,
++            excludeUpgradable: excludeUpgradable,
++            excludeUpgraded: excludeUpgraded,
++            excludeWithoutColors: excludeWithoutColors,
++            limit: limit,
++            offset: offset,
++            ownerId: ownerId,
++            sortByPrice: sortByPrice
++        )
++        return try await self.run(query: query)
++    }
++
++    /// Changes the emoji status of the current user; for Telegram Premium users only
++    /// - Parameter emojiStatus: New emoji status; pass null to switch to the default badge
++    public final func setEmojiStatus(
++        emojiStatus: EmojiStatus?,
++        completion: @escaping (Result<Ok, Swift.Error>) -> Void
++    ) throws {
++        let query = SetEmojiStatus(
++            emojiStatus: emojiStatus
++        )
++        self.run(query: query, completion: completion)
++    }
++
++    /// Changes the emoji status of the current user; for Telegram Premium users only
++    /// - Parameter emojiStatus: New emoji status; pass null to switch to the default badge
++    @available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 13.0, *)
++    public final func setEmojiStatus(emojiStatus: EmojiStatus?) async throws -> Ok {
++        let query = SetEmojiStatus(
++            emojiStatus: emojiStatus
++        )
++        return try await self.run(query: query)
++    }
++
+     /// Returns the value of an option by its name. (Check the list of available options on https://core.telegram.org/tdlib/options.) Can be called before authorization. Can be called synchronously for options "version" and "commit_hash"
+     /// - Parameter name: The name of the option
+     /// - Returns: The value of an option by its name
+diff --git a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/GetReceivedGifts.swift b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/GetReceivedGifts.swift
+new file mode 100644
+index 0000000000..f722274bc6
+--- /dev/null
++++ b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/GetReceivedGifts.swift
+@@ -0,0 +1,91 @@
++//
++//  GetReceivedGifts.swift
++//  tl2swift
++//
++//  Generated automatically. Any changes will be lost!
++//  Based on TDLib 1.8.64-49b3bcbb-49b3bcbb
++//  https://github.com/tdlib/td/tree/49b3bcbb
++//
++
++import Foundation
++
++
++/// Returns gifts received by the given user or chat
++public struct GetReceivedGifts: Codable, Equatable, Hashable {
++
++    /// Unique identifier of business connection on behalf of which to send the request; for bots only
++    public let businessConnectionId: String?
++
++    /// Pass collection identifier to get gifts only from the specified collection; pass 0 to get gifts regardless of collections
++    public let collectionId: Int?
++
++    /// Pass true to exclude gifts that are just hosted and are not owned by the owner
++    public let excludeHosted: Bool?
++
++    /// Pass true to exclude gifts that can be purchased limited number of times and can't be upgraded
++    public let excludeNonUpgradable: Bool?
++
++    /// Pass true to exclude gifts that are saved to the chat's profile page. Always false for gifts received by other users and channel chats without can_post_messages administrator right
++    public let excludeSaved: Bool?
++
++    /// Pass true to exclude gifts that can be purchased unlimited number of times
++    public let excludeUnlimited: Bool?
++
++    /// Pass true to exclude gifts that aren't saved to the chat's profile page. Always true for gifts received by other users and channel chats without can_post_messages administrator right
++    public let excludeUnsaved: Bool?
++
++    /// Pass true to exclude gifts that can be purchased limited number of times and can be upgraded
++    public let excludeUpgradable: Bool?
++
++    /// Pass true to exclude upgraded gifts
++    public let excludeUpgraded: Bool?
++
++    /// Pass true to exclude gifts that can't be used in setUpgradedGiftColors
++    public let excludeWithoutColors: Bool?
++
++    /// The maximum number of gifts to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
++    public let limit: Int?
++
++    /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
++    public let offset: String?
++
++    /// Identifier of the gift receiver
++    public let ownerId: MessageSender?
++
++    /// Pass true to sort results by gift price instead of send date
++    public let sortByPrice: Bool?
++
++
++    public init(
++        businessConnectionId: String?,
++        collectionId: Int?,
++        excludeHosted: Bool?,
++        excludeNonUpgradable: Bool?,
++        excludeSaved: Bool?,
++        excludeUnlimited: Bool?,
++        excludeUnsaved: Bool?,
++        excludeUpgradable: Bool?,
++        excludeUpgraded: Bool?,
++        excludeWithoutColors: Bool?,
++        limit: Int?,
++        offset: String?,
++        ownerId: MessageSender?,
++        sortByPrice: Bool?
++    ) {
++        self.businessConnectionId = businessConnectionId
++        self.collectionId = collectionId
++        self.excludeHosted = excludeHosted
++        self.excludeNonUpgradable = excludeNonUpgradable
++        self.excludeSaved = excludeSaved
++        self.excludeUnlimited = excludeUnlimited
++        self.excludeUnsaved = excludeUnsaved
++        self.excludeUpgradable = excludeUpgradable
++        self.excludeUpgraded = excludeUpgraded
++        self.excludeWithoutColors = excludeWithoutColors
++        self.limit = limit
++        self.offset = offset
++        self.ownerId = ownerId
++        self.sortByPrice = sortByPrice
++    }
++}
++
+diff --git a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/ReceivedGift.swift b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/ReceivedGift.swift
+new file mode 100644
+index 0000000000..360fb4d941
+--- /dev/null
++++ b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/ReceivedGift.swift
+@@ -0,0 +1,136 @@
++//
++//  ReceivedGift.swift
++//  tl2swift
++//
++//  Generated automatically. Any changes will be lost!
++//  Based on TDLib 1.8.64-49b3bcbb-49b3bcbb
++//  https://github.com/tdlib/td/tree/49b3bcbb
++//
++
++import Foundation
++
++
++/// Represents a gift received by a user or a chat
++public struct ReceivedGift: Codable, Equatable, Hashable {
++
++    /// True, if the gift is an upgraded gift that can be transferred to another owner; only for the receiver of the gift
++    public let canBeTransferred: Bool
++
++    /// True, if the gift is a regular gift that can be upgraded to a unique gift; only for the receiver of the gift
++    public let canBeUpgraded: Bool
++
++    /// Identifiers of collections to which the gift is added; only for the receiver of the gift
++    public let collectionIds: [Int]
++
++    /// Point in time (Unix timestamp) when the gift can be used to craft another gift can be in the past; only for the receiver of the gift
++    public let craftDate: Int
++
++    /// Point in time (Unix timestamp) when the gift was sent
++    public let date: Int
++
++    /// Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift
++    public let dropOriginalDetailsStarCount: Int64
++
++    /// Point in time (Unix timestamp) when the upgraded gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift
++    public let exportDate: Int
++
++    /// The gift
++    public let gift: SentGift
++
++    /// True, if the gift is pinned to the top of the chat's profile page
++    public let isPinned: Bool
++
++    /// True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone are able to see them
++    public let isPrivate: Bool
++
++    /// True, if the gift is displayed on the chat's profile page; only for the receiver of the gift
++    public let isSaved: Bool
++
++    /// True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost
++    public let isUpgradeSeparate: Bool
++
++    /// Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
++    public let nextResaleDate: Int
++
++    /// Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift
++    public let nextTransferDate: Int
++
++    /// If non-empty, then the user can pay for an upgrade of the gift using buyGiftUpgrade
++    public let prepaidUpgradeHash: String
++
++    /// Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift
++    public let prepaidUpgradeStarCount: Int64
++
++    /// Unique identifier of the received gift for the current user; only for the receiver of the gift
++    public let receivedGiftId: String
++
++    /// Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the current user
++    public let sellStarCount: Int64
++
++    /// Identifier of a user or a chat that sent the gift; may be null if unknown
++    public let senderId: MessageSender?
++
++    /// Message added to the gift
++    public let text: FormattedText
++
++    /// Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift
++    public let transferStarCount: Int64
++
++    /// Unique number of the gift among gifts upgraded from the same gift after upgrade; 0 if yet unassigned
++    public let uniqueGiftNumber: Int
++
++    /// True, if the gift was refunded and isn't available anymore
++    public let wasRefunded: Bool
++
++
++    public init(
++        canBeTransferred: Bool,
++        canBeUpgraded: Bool,
++        collectionIds: [Int],
++        craftDate: Int,
++        date: Int,
++        dropOriginalDetailsStarCount: Int64,
++        exportDate: Int,
++        gift: SentGift,
++        isPinned: Bool,
++        isPrivate: Bool,
++        isSaved: Bool,
++        isUpgradeSeparate: Bool,
++        nextResaleDate: Int,
++        nextTransferDate: Int,
++        prepaidUpgradeHash: String,
++        prepaidUpgradeStarCount: Int64,
++        receivedGiftId: String,
++        sellStarCount: Int64,
++        senderId: MessageSender?,
++        text: FormattedText,
++        transferStarCount: Int64,
++        uniqueGiftNumber: Int,
++        wasRefunded: Bool
++    ) {
++        self.canBeTransferred = canBeTransferred
++        self.canBeUpgraded = canBeUpgraded
++        self.collectionIds = collectionIds
++        self.craftDate = craftDate
++        self.date = date
++        self.dropOriginalDetailsStarCount = dropOriginalDetailsStarCount
++        self.exportDate = exportDate
++        self.gift = gift
++        self.isPinned = isPinned
++        self.isPrivate = isPrivate
++        self.isSaved = isSaved
++        self.isUpgradeSeparate = isUpgradeSeparate
++        self.nextResaleDate = nextResaleDate
++        self.nextTransferDate = nextTransferDate
++        self.prepaidUpgradeHash = prepaidUpgradeHash
++        self.prepaidUpgradeStarCount = prepaidUpgradeStarCount
++        self.receivedGiftId = receivedGiftId
++        self.sellStarCount = sellStarCount
++        self.senderId = senderId
++        self.text = text
++        self.transferStarCount = transferStarCount
++        self.uniqueGiftNumber = uniqueGiftNumber
++        self.wasRefunded = wasRefunded
++    }
++}
++
+diff --git a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/ReceivedGifts.swift b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/ReceivedGifts.swift
+new file mode 100644
+index 0000000000..db26ef4bbf
+--- /dev/null
++++ b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/ReceivedGifts.swift
+@@ -0,0 +1,41 @@
++//
++//  ReceivedGifts.swift
++//  tl2swift
++//
++//  Generated automatically. Any changes will be lost!
++//  Based on TDLib 1.8.64-49b3bcbb-49b3bcbb
++//  https://github.com/tdlib/td/tree/49b3bcbb
++//
++
++import Foundation
++
++
++/// Represents a list of gifts received by a user or a chat
++public struct ReceivedGifts: Codable, Equatable, Hashable {
++
++    /// True, if notifications about new gifts of the owner are enabled
++    public let areNotificationsEnabled: Bool
++
++    /// The list of gifts
++    public let gifts: [ReceivedGift]
++
++    /// The offset for the next request. If empty, then there are no more results
++    public let nextOffset: String
++
++    /// The total number of received gifts
++    public let totalCount: Int
++
++
++    public init(
++        areNotificationsEnabled: Bool,
++        gifts: [ReceivedGift],
++        nextOffset: String,
++        totalCount: Int
++    ) {
++        self.areNotificationsEnabled = areNotificationsEnabled
++        self.gifts = gifts
++        self.nextOffset = nextOffset
++        self.totalCount = totalCount
++    }
++}
++
+diff --git a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/SentGift.swift b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/SentGift.swift
+new file mode 100644
+index 0000000000..68498e1678
+--- /dev/null
++++ b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/SentGift.swift
+@@ -0,0 +1,85 @@
++//
++//  SentGift.swift
++//  tl2swift
++//
++//  Generated automatically. Any changes will be lost!
++//  Based on TDLib 1.8.64-49b3bcbb-49b3bcbb
++//  https://github.com/tdlib/td/tree/49b3bcbb
++//
++
++import Foundation
++
++
++/// Represents content of a gift received by a user or a channel chat
++public indirect enum SentGift: Codable, Equatable, Hashable {
++
++    /// Regular gift
++    case sentGiftRegular(SentGiftRegular)
++
++    /// Upgraded gift
++    case sentGiftUpgraded(SentGiftUpgraded)
++
++    /// Decoded when the @type is not one of the known cases (forward-compatible).
++    case unsupported
++
++    private enum Kind: String, Codable {
++        case sentGiftRegular
++        case sentGiftUpgraded
++    }
++
++    public init(from decoder: Decoder) throws {
++        let container = try decoder.container(keyedBy: DtoCodingKeys.self)
++        let typeString = try container.decode(String.self, forKey: .type)
++        guard let type = Kind(rawValue: typeString) else {
++            self = .unsupported
++            return
++        }
++        switch type {
++        case .sentGiftRegular:
++            let value = try SentGiftRegular(from: decoder)
++            self = .sentGiftRegular(value)
++        case .sentGiftUpgraded:
++            let value = try SentGiftUpgraded(from: decoder)
++            self = .sentGiftUpgraded(value)
++        }
++    }
++
++    public func encode(to encoder: Encoder) throws {
++        var container = encoder.container(keyedBy: DtoCodingKeys.self)
++        switch self {
++        case .sentGiftRegular(let value):
++            try container.encode(Kind.sentGiftRegular, forKey: .type)
++            try value.encode(to: encoder)
++        case .sentGiftUpgraded(let value):
++            try container.encode(Kind.sentGiftUpgraded, forKey: .type)
++            try value.encode(to: encoder)
++        case .unsupported:
++            try container.encode("unsupported", forKey: .type)
++        }
++    }
++}
++
++/// Regular gift
++public struct SentGiftRegular: Codable, Equatable, Hashable {
++
++    /// The gift
++    public let gift: Gift
++
++
++    public init(gift: Gift) {
++        self.gift = gift
++    }
++}
++
++/// Upgraded gift
++public struct SentGiftUpgraded: Codable, Equatable, Hashable {
++
++    /// The gift
++    public let gift: UpgradedGift
++
++
++    public init(gift: UpgradedGift) {
++        self.gift = gift
++    }
++}
++
+diff --git a/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/SetEmojiStatus.swift b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/SetEmojiStatus.swift
+new file mode 100644
+index 0000000000..8cf6fe04e5
+--- /dev/null
++++ b/Telegram/WatchApp/Packages/TDShim/Sources/TDShim/Generated/Models/SetEmojiStatus.swift
+@@ -0,0 +1,24 @@
++//
++//  SetEmojiStatus.swift
++//  tl2swift
++//
++//  Generated automatically. Any changes will be lost!
++//  Based on TDLib 1.8.64-49b3bcbb-49b3bcbb
++//  https://github.com/tdlib/td/tree/49b3bcbb
++//
++
++import Foundation
++
++
++/// Changes the emoji status of the current user; for Telegram Premium users only
++public struct SetEmojiStatus: Codable, Equatable, Hashable {
++
++    /// New emoji status; pass null to switch to the default badge
++    public let emojiStatus: EmojiStatus?
++
++
++    public init(emojiStatus: EmojiStatus?) {
++        self.emojiStatus = emojiStatus
++    }
++}
++
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/GiftWear.imageset/Contents.json b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/GiftWear.imageset/Contents.json
+new file mode 100644
+index 0000000000..bb22a0fc61
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/GiftWear.imageset/Contents.json	
+@@ -0,0 +1,16 @@
++{
++  "images" : [
++    {
++      "filename" : "wear.pdf",
++      "idiom" : "universal"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  },
++  "properties" : {
++    "preserves-vector-representation" : true,
++    "template-rendering-intent" : "template"
++  }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/GiftWear.imageset/wear.pdf b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/GiftWear.imageset/wear.pdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec2544a2557ff236e57799f1c9068c039eed36bc
+GIT binary patch
+literal 4025
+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
+Y-rt93xHsl|C8T7er2zs08rL-c4~rG~CIA2c
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuChats.imageset/Contents.json b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuChats.imageset/Contents.json
+new file mode 100644
+index 0000000000..853df987c3
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuChats.imageset/Contents.json	
+@@ -0,0 +1,16 @@
++{
++  "images" : [
++    {
++      "filename" : "bubbles.pdf",
++      "idiom" : "universal"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  },
++  "properties" : {
++    "preserves-vector-representation" : true,
++    "template-rendering-intent" : "template"
++  }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuChats.imageset/bubbles.pdf b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuChats.imageset/bubbles.pdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..62493b5993d189546528327b2ac89ea144d00185
+GIT binary patch
+literal 6079
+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
+E0PkRRBme*a
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuContacts.imageset/Contents.json b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuContacts.imageset/Contents.json
+new file mode 100644
+index 0000000000..7537f00f58
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuContacts.imageset/Contents.json	
+@@ -0,0 +1,16 @@
++{
++  "images" : [
++    {
++      "filename" : "members.pdf",
++      "idiom" : "universal"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  },
++  "properties" : {
++    "preserves-vector-representation" : true,
++    "template-rendering-intent" : "template"
++  }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuContacts.imageset/members.pdf b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuContacts.imageset/members.pdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..de0d51c584c905539fbc461c0ee8b4f7782a3970
+GIT binary patch
+literal 6496
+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
+HlgIxD6goP(
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuGifts.imageset/Contents.json b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuGifts.imageset/Contents.json
+new file mode 100644
+index 0000000000..eb364723c3
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuGifts.imageset/Contents.json	
+@@ -0,0 +1,16 @@
++{
++  "images" : [
++    {
++      "filename" : "gift.pdf",
++      "idiom" : "universal"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  },
++  "properties" : {
++    "preserves-vector-representation" : true,
++    "template-rendering-intent" : "template"
++  }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuGifts.imageset/gift.pdf b/Telegram/WatchApp/tgwatch Watch App/Assets.xcassets/MenuGifts.imageset/gift.pdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..033f6407c8047eb878e688d16927f06b85528318
+GIT binary patch
+literal 6443
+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
+LIdW9zjPCycQ6MvI
+
+literal 0
+HcmV?d00001
+
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Chats/ChatListView.swift b/Telegram/WatchApp/tgwatch Watch App/Chats/ChatListView.swift
+index e6831f540c..4b1fdf3a92 100644
+--- a/Telegram/WatchApp/tgwatch Watch App/Chats/ChatListView.swift	
++++ b/Telegram/WatchApp/tgwatch Watch App/Chats/ChatListView.swift	
+@@ -14,35 +14,33 @@ struct ChatListView: View {
+     @FocusState private var listFocused: Bool
+ 
+     var body: some View {
+-        NavigationStack {
+-            ScrollViewReader { proxy in
+-                VStack(spacing: 0) {
+-                    if case .failed(let message) = store.loadState(for: store.currentFolder) {
+-                        banner(text: message, kind: .retry)
+-                    }
+-                    if let err = client.lastError, dismissedLastError != err {
+-                        banner(text: err, kind: .dismiss)
+-                    }
+-                    content(proxy: proxy)
++        ScrollViewReader { proxy in
++            VStack(spacing: 0) {
++                if case .failed(let message) = store.loadState(for: store.currentFolder) {
++                    banner(text: message, kind: .retry)
+                 }
+-                .navigationDestination(item: $opener.target) { target in
+-                    MessageListView(row: target.row, store: target.store)
++                if let err = client.lastError, dismissedLastError != err {
++                    banner(text: err, kind: .dismiss)
+                 }
+-                .navigationTitle("Chats")
+-                .navigationBarTitleDisplayMode(.inline)
+-                // `.toolbar(.visible)` forces the nav-bar container to
+-                // materialize on the chat list. Without it, watchOS-26 skips
+-                // chrome on a NavigationStack root view, leaving only the
+-                // status row (clock top-right). The push to MessageListView
+-                // then has to grow that minimal status row into a full glass
+-                // nav bar with back chevron + title + trailing avatar, which
+-                // glitches mid-reshape. With the bar present here, the push
+-                // only has to morph content, not allocate a new glass surface.
+-                .toolbar(.visible, for: .navigationBar)
+-                // Must live INSIDE the NavigationStack so the modifier's
+-                // .navigationDestination(isPresented:) attaches to it.
+-                .accountSwitcherSheet(presentation: .push, logoutAffordance: .allowed)
++                content(proxy: proxy)
++            }
++            .navigationDestination(item: $opener.target) { target in
++                MessageListView(row: target.row, store: target.store)
+             }
++            .navigationTitle("Chats")
++            .navigationBarTitleDisplayMode(.inline)
++            // `.toolbar(.visible)` forces the nav-bar container to
++            // materialize on the chat list. Without it, watchOS-26 skips
++            // chrome on a NavigationStack root view, leaving only the
++            // status row (clock top-right). The push to MessageListView
++            // then has to grow that minimal status row into a full glass
++            // nav bar with back chevron + title + trailing avatar, which
++            // glitches mid-reshape. With the bar present here, the push
++            // only has to morph content, not allocate a new glass surface.
++            .toolbar(.visible, for: .navigationBar)
++            // Must live INSIDE the NavigationStack so the modifier's
++            // .navigationDestination(isPresented:) attaches to it.
++            .accountSwitcherSheet(presentation: .push, logoutAffordance: .allowed)
+         }
+         .accessibilityIdentifier("chatListView")
+     }
+@@ -80,7 +78,7 @@ struct ChatListView: View {
+             } else {
+                 ForEach(Array(store.chats.enumerated()), id: \.element.id) { idx, row in
+                     Button {
+-                        opener.open(row, makeStore: makeHistoryStore)
++                        opener.open(row, makeStore: client.makeChatHistoryStore)
+                     } label: {
+                         ChatRowView(
+                             row: row,
+@@ -107,23 +105,6 @@ struct ChatListView: View {
+         .padding(.top, store.pills.count > 1 ? -20 : 0)
+     }
+ 
+-    private func makeHistoryStore(for row: ChatRow) -> ChatHistoryStore? {
+-        guard let loader = client.makeChatHistoryLoader() else { return nil }
+-        return ChatHistoryStore(
+-            chatId: row.id,
+-            chatType: row.chatType,
+-            lastReadInboxMessageId: row.lastReadInboxMessageId,
+-            lastReadOutboxMessageId: row.lastReadOutboxMessageId,
+-            unreadCount: row.unreadCount,
+-            lastMessageId: row.lastMessageId,
+-            loader: loader,
+-            selfUserId: client.me?.id,
+-            userNames: client.userNames,
+-            draftText: row.draftText,
+-            coalesceUpdates: true
+-        )
+-    }
+-
+     @ViewBuilder
+     private func emptyStateRow(loadState: LoadState) -> some View {
+         Group {
+diff --git a/Telegram/WatchApp/tgwatch Watch App/ContentView.swift b/Telegram/WatchApp/tgwatch Watch App/ContentView.swift
+index 367420227a..10311b7086 100644
+--- a/Telegram/WatchApp/tgwatch Watch App/ContentView.swift	
++++ b/Telegram/WatchApp/tgwatch Watch App/ContentView.swift	
+@@ -4,6 +4,20 @@ struct ContentView: View {
+     @Environment(TDClient.self) private var client
+ 
+     var body: some View {
++        ZStack {
++            screen
++                .accessibilityHidden(client.giftFace.isShown)
++            // Over everything, and before the account has connected: the gift is there the moment the wrist goes up.
++            if client.giftFace.isShown, let gift = client.giftFace.current {
++                GiftFaceView(store: client.giftFace, gift: gift, gifts: client.gifts)
++                    .transition(.blurReplace)
++                    .zIndex(1)
++            }
++        }
++    }
++
++    @ViewBuilder
++    private var screen: some View {
+         switch client.authState {
+         case .starting:
+             LoadingView(label: "Starting…")
+@@ -18,8 +32,8 @@ struct ContentView: View {
+         case .waitPassword(let info):
+             PasswordEntryView(info: info)
+         case .ready:
+-            if let store = client.chatList {
+-                ChatListView(store: store)
++            if let chatList = client.chatList, let gifts = client.gifts {
++                MenuView(chatList: chatList, gifts: gifts, face: client.giftFace)
+             } else {
+                 LoadingView(label: "Loading…")
+             }
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/CollectibleGift.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/CollectibleGift.swift
+new file mode 100644
+index 0000000000..4dc65b2798
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/CollectibleGift.swift	
+@@ -0,0 +1,53 @@
++import Foundation
++import TDShim
++
++/// A collectible gift as the watch shows it: the name, the number, the backdrop's colours and the two animations
++/// (the model and the symbol of the pattern).
++struct CollectibleGift: Identifiable, Equatable, Hashable, Codable {
++    struct Colors: Equatable, Hashable, Codable {
++        /// 0xRRGGBB, as `upgradedGiftBackdropColors` sends them.
++        let center: Int
++        let edge: Int
++        let symbol: Int
++        let text: Int
++    }
++
++    let id: Int64
++    let title: String
++    let number: Int
++    let colors: Colors
++    /// TDLib's file ids. They are good for one run of the app only: what has to outlive it is copied by `GiftFaceStore`.
++    let modelFileId: Int
++    let symbolFileId: Int
++}
++
++extension CollectibleGift {
++    /// nil for a gift that was not upgraded: it has no backdrop, no symbol and no number to put on a face.
++    init?(_ received: ReceivedGift) {
++        guard case .sentGiftUpgraded(let sent) = received.gift else { return nil }
++        let gift = sent.gift
++        guard stickerFormatKind(gift.model.sticker.format) == .tgs else { return nil }
++        self.init(
++            id: gift.id.rawValue,
++            title: gift.title,
++            number: gift.number,
++            colors: Colors(
++                center: gift.backdrop.colors.centerColor,
++                edge: gift.backdrop.colors.edgeColor,
++                symbol: gift.backdrop.colors.symbolColor,
++                text: gift.backdrop.colors.textColor
++            ),
++            modelFileId: gift.model.sticker.sticker.id,
++            symbolFileId: gift.symbol.sticker.sticker.id
++        )
++    }
++}
++
++/// A gift with both of its animations on the disk: everything a face needs to be drawn without a connection.
++struct FaceGift: Identifiable, Equatable {
++    let gift: CollectibleGift
++    let modelURL: URL
++    let symbolURL: URL
++
++    var id: Int64 { gift.id }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftAnimation.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftAnimation.swift
+new file mode 100644
+index 0000000000..9abc73b38e
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftAnimation.swift	
+@@ -0,0 +1,73 @@
++import RLottieKit
++import SwiftUI
++import UIKit
++import WatchKit
++
++/// The animations on screen now, read once each: a face and the gift that lands on it.
++@MainActor
++final class GiftAnimations {
++    static let shared = GiftAnimations()
++
++    private var models: [URL: LottieAnimation] = [:]
++    private var order: [URL] = []
++    private let symbols = NSCache<NSURL, UIImage>()
++    private let stills = NSCache<NSURL, UIImage>()
++
++    var scale: CGFloat { WKInterfaceDevice.current().screenScale }
++
++    func model(_ url: URL) -> LottieAnimation? {
++        if let known = models[url] { return known }
++        guard let animation = LottieAnimation(tgsFileURL: url) else { return nil }
++        models[url] = animation
++        order.append(url)
++        if order.count > 3 { models[order.removeFirst()] = nil }
++        return animation
++    }
++
++    /// The symbol of the pattern, to be drawn in the backdrop's colour: only its shape counts.
++    func symbol(_ url: URL) -> UIImage? {
++        still(url, side: 26, cache: symbols)?.withRenderingMode(.alwaysTemplate)
++    }
++
++    /// The model's first frame, for the grid: many of them at once, and none of them moving.
++    func still(_ url: URL, side: CGFloat) -> UIImage? {
++        still(url, side: side, cache: stills)
++    }
++
++    private func still(_ url: URL, side: CGFloat, cache: NSCache<NSURL, UIImage>) -> UIImage? {
++        if let known = cache.object(forKey: url as NSURL) { return known }
++        guard let animation = LottieAnimation(tgsFileURL: url),
++              let frame = animation.renderFrame(index: 0, size: CGSize(width: side, height: side), scale: scale) else { return nil }
++        let image = UIImage(cgImage: frame, scale: scale, orientation: .up)
++        cache.setObject(image, forKey: url as NSURL)
++        return image
++    }
++}
++
++/// The model playing round and round. `time` is the seconds since it came on screen; the view holds no clock of its own.
++struct GiftModelView: View {
++    let url: URL
++    let side: CGFloat
++    let time: Double
++
++    var body: some View {
++        if let frame {
++            Image(decorative: frame, scale: GiftAnimations.shared.scale)
++                .resizable()
++                .scaledToFit()
++                .frame(width: side, height: side)
++        } else {
++            Color.clear.frame(width: side, height: side)
++        }
++    }
++
++    private var frame: CGImage? {
++        guard let animation = GiftAnimations.shared.model(url), animation.frameCount > 0 else { return nil }
++        let passed = Int(max(0, time) * Double(animation.frameRate))
++        return animation.renderFrame(
++            index: passed % animation.frameCount,
++            size: CGSize(width: side, height: side),
++            scale: GiftAnimations.shared.scale
++        )
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftBackdropView.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftBackdropView.swift
+new file mode 100644
+index 0000000000..c8fae20f93
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftBackdropView.swift	
+@@ -0,0 +1,59 @@
++import SwiftUI
++import UIKit
++
++extension Color {
++    init(giftColor rgb: Int) {
++        self.init(
++            red: Double((rgb >> 16) & 0xFF) / 255,
++            green: Double((rgb >> 8) & 0xFF) / 255,
++            blue: Double(rgb & 0xFF) / 255
++        )
++    }
++}
++
++/// A gift's backdrop: the edge colour, the glow of the centre colour round the model, and the symbols on it.
++struct GiftBackdropView: View {
++    let colors: CollectibleGift.Colors
++    let symbol: UIImage?
++    let symbols: [GiftPattern.Symbol]
++    /// The middle of the model in this view.
++    let centre: CGPoint
++    let glow: CGFloat
++    /// The wrist's tilt, −1…1 on both axes. The further a symbol stands from the model, the more it travels, so the
++    /// pattern reads as something deep behind the gift.
++    var tilt: CGSize = .zero
++    /// The seconds the symbols drift by; nil keeps them still.
++    var drift: Double? = nil
++    /// 0: a ring is gathered behind the model, 1: in its place.
++    var spread: (Int) -> Double = { _ in 1 }
++
++    var body: some View {
++        Canvas { context, size in
++            let bounds = CGRect(origin: .zero, size: size)
++            context.fill(Path(bounds), with: .radialGradient(
++                Gradient(colors: [Color(giftColor: colors.center), Color(giftColor: colors.edge)]),
++                center: centre,
++                startRadius: 0,
++                endRadius: glow
++            ))
++            guard let symbol else { return }
++            var image = context.resolve(Image(uiImage: symbol).renderingMode(.template))
++            for item in symbols {
++                let place = spread(item.ring)
++                guard place > 0.01 else { continue }
++                let depth = 5 + hypot(item.x, item.y) * 0.085
++                var x = centre.x + item.x * place + tilt.width * depth
++                var y = centre.y + item.y * place + tilt.height * depth
++                if let drift {
++                    // Each on a phase of its own, by the golden angle: no two neighbours move in step.
++                    let phase = Double(item.id) * 2.399963, turn = 2 * Double.pi * drift / 3
++                    x += sin(turn + phase) * 0.9
++                    y += cos(turn + phase * 1.7) * 0.9
++                }
++                let side = item.side * min(place, 1)
++                image.shading = .color(Color(giftColor: colors.symbol).opacity(item.opacity * min(place * 1.6, 1)))
++                context.draw(image, in: CGRect(x: x - side / 2, y: y - side / 2, width: side, height: side))
++            }
++        }
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceNoteView.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceNoteView.swift
+new file mode 100644
+index 0000000000..95540f5b85
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceNoteView.swift	
+@@ -0,0 +1,25 @@
++import SwiftUI
++
++/// Shown once, before the first face: what watchOS allows and the one setting that makes the gift stay on the wrist.
++struct GiftFaceNoteView: View {
++    let onDone: () -> Void
++
++    var body: some View {
++        ScrollView {
++            VStack(alignment: .leading, spacing: 8) {
++                Text("Keep It on Your Wrist")
++                    .font(.headline)
++                Text("Apple Watch only takes faces made by Apple, so this one lives in Telegram.")
++                Text("To see your gift every time you raise your wrist, open Settings › General › Return to Clock › Telegram and choose After 1 hour.")
++                    .foregroundStyle(.secondary)
++                Button("Got It", action: onDone)
++                    .buttonStyle(.borderedProminent)
++                    .padding(.top, 4)
++            }
++            .font(.footnote)
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .padding(.horizontal, 8)
++        }
++        .accessibilityIdentifier("giftFaceNote")
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceStore.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceStore.swift
+new file mode 100644
+index 0000000000..7ec499e307
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceStore.swift	
+@@ -0,0 +1,90 @@
++import Foundation
++import Observation
++import OSLog
++
++/// The gift chosen as the watch face and whether the face is up.
++///
++/// The two animations are copied out of TDLib's cache, so the face is there at once when Telegram opens: before the
++/// account has connected, and without a network at all. Leave Telegram on the face and it opens on the face.
++@Observable
++@MainActor
++final class GiftFaceStore {
++    private(set) var current: FaceGift?
++    private(set) var isShown = false
++
++    /// The note about "Return to Clock" was read once on this watch.
++    var hasSeenNote: Bool {
++        get { defaults.bool(forKey: "giftFace.note") }
++        set { defaults.set(newValue, forKey: "giftFace.note") }
++    }
++
++    private let key: String
++    private let directory: URL
++    private let defaults: UserDefaults
++    private let logger = Logger(subsystem: "org.telegram.TelegramWatch", category: "giftface")
++
++    init(accountId: UUID, defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++        key = "giftFace.\(accountId.uuidString)"
++        directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
++            .appendingPathComponent("giftface", isDirectory: true)
++            .appendingPathComponent(accountId.uuidString, isDirectory: true)
++        guard let data = defaults.data(forKey: key), let gift = try? JSONDecoder().decode(CollectibleGift.self, from: data) else { return }
++        let saved = faceGift(for: gift)
++        guard FileManager.default.fileExists(atPath: saved.modelURL.path) else { return }
++        current = saved
++        isShown = defaults.bool(forKey: key + ".shown")
++    }
++
++    /// Makes `gift` the face. The copies are written first: a face that cannot be kept is not set.
++    @discardableResult
++    func set(_ gift: FaceGift) -> Bool {
++        let saved = faceGift(for: gift.gift)
++        guard gift.modelURL != saved.modelURL else { return true }
++        do {
++            let files = FileManager.default
++            try files.createDirectory(at: directory, withIntermediateDirectories: true)
++            for (from, to) in [(gift.modelURL, saved.modelURL), (gift.symbolURL, saved.symbolURL)] where !files.fileExists(atPath: to.path) {
++                try files.copyItem(at: from, to: to)
++            }
++            defaults.set(try JSONEncoder().encode(gift.gift), forKey: key)
++        } catch {
++            logger.warning("couldn't keep the face: \(error.localizedDescription, privacy: .public)")
++            return false
++        }
++        let old = current
++        current = saved
++        if let old, old.id != saved.id {
++            try? FileManager.default.removeItem(at: old.modelURL)
++            try? FileManager.default.removeItem(at: old.symbolURL)
++        }
++        return true
++    }
++
++    func show() {
++        guard current != nil else { return }
++        isShown = true
++        defaults.set(true, forKey: key + ".shown")
++    }
++
++    func hide() {
++        isShown = false
++        defaults.set(false, forKey: key + ".shown")
++    }
++
++    /// The account is leaving this watch, and its gift with it.
++    func clear() {
++        hide()
++        current = nil
++        defaults.removeObject(forKey: key)
++        try? FileManager.default.removeItem(at: directory)
++    }
++
++    private func faceGift(for gift: CollectibleGift) -> FaceGift {
++        FaceGift(
++            gift: gift,
++            modelURL: directory.appendingPathComponent("\(gift.id)-model.tgs"),
++            symbolURL: directory.appendingPathComponent("\(gift.id)-symbol.tgs")
++        )
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceView.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceView.swift
+new file mode 100644
+index 0000000000..689502bdd2
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftFaceView.swift	
+@@ -0,0 +1,268 @@
++import SwiftUI
++import UIKit
++import WatchKit
++
++/// The numbers of the face, measured for the 211 × 257 pt screen and scaled to the others, which have the same shape.
++struct GiftFaceMetrics {
++    static let reference = CGSize(width: 211, height: 257)
++
++    let k: CGFloat
++
++    init(size: CGSize) { k = size.width / Self.reference.width }
++
++    var centre: CGPoint { CGPoint(x: Self.reference.width / 2 * k, y: 130 * k) }
++    var model: CGFloat { 94 * k }
++    var glow: CGFloat { 165 * k }
++    var timeY: CGFloat { 45 * k }
++    var nameY: CGFloat { 205 * k }
++    var numberY: CGFloat { 225 * k }
++    /// The gift's head reaches the digits, it does not go over them.
++    var hopHeight: CGFloat { 22 * k }
++
++    /// The symbols of a face: none under the time, none under the name.
++    var symbols: [GiftPattern.Symbol] {
++        let words = [CGRect(x: 0, y: -20, width: 211, height: 90), CGRect(x: 24, y: 184, width: 163, height: 98)]
++        return GiftPattern.face(model: model) { p in
++            let point = CGPoint(x: (p.x + centre.x) / k, y: (p.y + centre.y) / k)
++            return words.contains { $0.contains(point) }
++        }
++    }
++}
++
++/// The watch face: the time, the gift, its name and number, all in the gift's own colour.
++///
++/// watchOS has no way for an app to add a face of its own, so this one is a screen of Telegram. It behaves like a
++/// face: it stays up when the wrist goes down, dims with Always On and wakes with a raise of the wrist. A tap makes
++/// the gift hop and lets the next one land; a swipe to the right goes back to Telegram.
++struct GiftFaceView: View {
++    let store: GiftFaceStore
++    /// nil until the account is connected: the face is up before that, with the gift it was left with.
++    let gifts: GiftsStore?
++
++    @Environment(\.isLuminanceReduced) private var isDimmed
++    @State private var worlds: [World]
++    @State private var hop: Hop?
++    @State private var tilt = WristTilt()
++    @State private var nudge: CGFloat = 0
++
++    /// A gift with its colour and its symbols. The newest one lies on top and runs out from under the landed gift.
++    private struct World: Identifiable {
++        let id = UUID()
++        let gift: FaceGift
++        /// When the hop that brought it began; nil for the one the face started with.
++        var hopped: Foundation.Date?
++        let born: Foundation.Date
++    }
++
++    private struct Hop: Equatable {
++        let start: Foundation.Date
++        let changes: Bool
++    }
++
++    init(store: GiftFaceStore, gift: FaceGift, gifts: GiftsStore?) {
++        self.store = store
++        self.gifts = gifts
++        let now = Foundation.Date()
++        _worlds = State(initialValue: [World(gift: gift, hopped: nil, born: now)])
++        // It comes up with a small bounce, as something just put down.
++        _hop = State(initialValue: Hop(start: now.addingTimeInterval(0.1), changes: false))
++    }
++
++    var body: some View {
++        GeometryReader { proxy in
++            let metrics = GiftFaceMetrics(size: proxy.size)
++            ZStack {
++                TimelineView(.animation(minimumInterval: hop == nil ? 1.0 / 30 : 1.0 / 60, paused: isDimmed)) { timeline in
++                    scene(metrics, now: timeline.date)
++                }
++                words(metrics)
++            }
++        }
++        .ignoresSafeArea()
++        .contentShape(Rectangle())
++        .onTapGesture { land() }
++        .gesture(
++            DragGesture(minimumDistance: 24).onEnded { drag in
++                guard drag.translation.width > 40, abs(drag.translation.height) < drag.translation.width else { return }
++                withAnimation(.smooth(duration: 0.4)) { store.hide() }
++            }
++        )
++        // The face has a clock of its own, and the system's small one would stand on top of it.
++        ._statusBarHidden(true)
++        .onAppear {
++            tilt.start()
++            prepare()
++        }
++        .onDisappear { tilt.stop() }
++        .onChange(of: isDimmed) { _, dimmed in
++            if dimmed {
++                tilt.stop()
++                finish()
++            } else {
++                tilt.start()
++            }
++        }
++        .onChange(of: gifts?.gifts) { prepare() }
++        .task(id: hop) { await settle() }
++        .accessibilityElement(children: .combine)
++        .accessibilityIdentifier("giftFace")
++    }
++
++    // MARK: The gift and its colour
++
++    private func scene(_ metrics: GiftFaceMetrics, now: Foundation.Date) -> some View {
++        let passed = hop.map { now.timeIntervalSince($0.start) } ?? GiftHop.end
++        let pose = GiftHop.pose(at: passed, power: hop?.changes == true ? 1 : 0.45)
++        return ZStack {
++            ForEach(worlds) { world in
++                let since = world.hopped.map { now.timeIntervalSince($0) }
++                GiftBackdropView(
++                    colors: world.gift.gift.colors,
++                    symbol: GiftAnimations.shared.symbol(world.gift.symbolURL),
++                    symbols: metrics.symbols,
++                    centre: metrics.centre,
++                    glow: metrics.glow,
++                    tilt: tilt.value,
++                    drift: now.timeIntervalSinceReferenceDate,
++                    spread: { ring in since.map { GiftHop.spread(at: $0, ring: ring) } ?? 1 }
++                )
++                .mask { flood(metrics, since.map(GiftHop.flood) ?? 1) }
++                .transition(.identity)
++            }
++            .opacity(isDimmed ? 0.22 : 1)
++
++            ZStack {
++                ForEach(worlds) { world in
++                    let there = presence(of: world, now: now)
++                    GiftModelView(url: world.gift.modelURL, side: metrics.model, time: now.timeIntervalSince(world.born))
++                        .scaleEffect(0.66 + 0.34 * there)
++                        .blur(radius: 12 * (1 - there))
++                        .opacity(there)
++                        .transition(.identity)
++                }
++            }
++            .scaleEffect(x: pose.width, y: pose.height, anchor: UnitPoint(x: 0.5, y: 0.9))
++            .offset(y: -pose.lift * metrics.hopHeight)
++            // It stands nearer than its pattern and leans the other way.
++            .offset(x: -tilt.value.width * 2.4, y: -tilt.value.height * 2.4)
++            .opacity(isDimmed ? 0.6 : 1)
++            .position(metrics.centre)
++        }
++        .background(.black)
++        .animation(.smooth(duration: 0.5), value: isDimmed)
++    }
++
++    private func presence(of world: World, now: Foundation.Date) -> Double {
++        if world.id == worlds.last?.id {
++            return world.hopped.map { GiftHop.presence(at: now.timeIntervalSince($0), arriving: true) } ?? 1
++        }
++        guard let hop, hop.changes else { return 0 }
++        return GiftHop.presence(at: now.timeIntervalSince(hop.start), arriving: false)
++    }
++
++    /// A disc round the gift's feet, solid for two thirds and soft from there on.
++    @ViewBuilder
++    private func flood(_ metrics: GiftFaceMetrics, _ amount: Double) -> some View {
++        if amount >= 1 {
++            Rectangle()
++        } else {
++            let radius = 330 * metrics.k * max(0.04, amount)
++            RadialGradient(
++                stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.66), .init(color: .clear, location: 1)],
++                center: UnitPoint(x: 0.5, y: (metrics.centre.y + metrics.model * 0.22) / (GiftFaceMetrics.reference.height * metrics.k)),
++                startRadius: 0,
++                endRadius: radius
++            )
++            .opacity(min(1, amount * 8))
++        }
++    }
++
++    // MARK: The words
++
++    private func words(_ metrics: GiftFaceMetrics) -> some View {
++        let gift = (worlds.last?.gift ?? worlds[0].gift).gift
++        return ZStack {
++            TimelineView(.everyMinute) { timeline in
++                Text(timeline.date, format: .dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
++                    .font(.system(size: 46 * metrics.k, weight: .semibold, design: .rounded))
++                    .monospacedDigit()
++                    .contentTransition(.numericText())
++            }
++            .offset(y: -nudge)
++            .position(x: metrics.centre.x, y: metrics.timeY)
++
++            ZStack {
++                Text(gift.title)
++                    .font(.system(size: 19 * metrics.k, weight: .semibold, design: .rounded))
++                    .lineLimit(1)
++                    .minimumScaleFactor(0.7)
++                    .padding(.horizontal, 24 * metrics.k)
++                    .position(x: metrics.centre.x, y: metrics.nameY)
++                Text(verbatim: "#\(gift.number)")
++                    .font(.system(size: 14 * metrics.k, weight: .semibold, design: .rounded))
++                    .foregroundStyle(Color(giftColor: gift.colors.text))
++                    .position(x: metrics.centre.x, y: metrics.numberY)
++            }
++            .id(gift.id)
++            .transition(.blurReplace)
++            .opacity(isDimmed ? 0.6 : 1)
++        }
++        .foregroundStyle(.white)
++    }
++
++    // MARK: From gift to gift
++
++    private func prepare() {
++        guard let gifts, let id = worlds.last?.gift.id else { return }
++        gifts.prepareNext(after: id)
++    }
++
++    private func land() {
++        guard hop == nil || hop?.changes == false else { return }
++        let now = Foundation.Date()
++        guard let id = worlds.last?.gift.id, let next = gifts?.next(after: id) else {
++            // Nothing else to show, or it has not arrived yet: the gift still answers the finger.
++            prepare()
++            hop = Hop(start: now, changes: false)
++            return
++        }
++        // Read before the hop, so that the first frame of the new gift does not wait for its file.
++        _ = GiftAnimations.shared.model(next.modelURL)
++        _ = GiftAnimations.shared.symbol(next.symbolURL)
++        hop = Hop(start: now, changes: true)
++        withAnimation(.smooth(duration: 0.35).delay(GiftHop.top)) {
++            worlds.append(World(gift: next, hopped: now, born: now.addingTimeInterval(GiftHop.top)))
++        }
++    }
++
++    /// What a hop does on its way: the head nudges the digits, the landing is felt, and the gift that left is let go.
++    private func settle() async {
++        guard let hop else { return }
++        func wait(until t: Double) async { try? await Task.sleep(for: .seconds(max(0, hop.start.addingTimeInterval(t).timeIntervalSinceNow))) }
++        if hop.changes {
++            await wait(until: GiftHop.top - 4.0 / 60)
++            guard !Task.isCancelled else { return }
++            withAnimation(.easeOut(duration: 0.09)) { nudge = 2.2 }
++            await wait(until: GiftHop.top + 2.0 / 60)
++            withAnimation(.spring(duration: 0.5, bounce: 0.5)) { nudge = 0 }
++            await wait(until: GiftHop.landing)
++            guard !Task.isCancelled else { return }
++            WKInterfaceDevice.current().play(.click)
++        }
++        await wait(until: GiftHop.end)
++        guard !Task.isCancelled else { return }
++        finish()
++    }
++
++    /// Only the gift that has landed is left, whole and in its place.
++    private func finish() {
++        nudge = 0
++        hop = nil
++        guard worlds.count > 1 else { return }
++        worlds.removeFirst(worlds.count - 1)
++        worlds[0].hopped = nil
++        // The gift the face stops on is the one that will be there next time.
++        store.set(worlds[0].gift)
++        prepare()
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftHop.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftHop.swift
+new file mode 100644
+index 0000000000..5af7b94ef8
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftHop.swift	
+@@ -0,0 +1,65 @@
++import CoreGraphics
++import Foundation
++
++/// One gift hops up and another one lands. All of it is a function of the seconds since the tap, so the face can be
++/// drawn for any moment and nothing has to be kept in step with anything else.
++enum GiftHop {
++    static let crouch = 7.0 / 60
++    static let rise = 10.0 / 60
++    static let fall = 9.0 / 60
++    /// The top of the hop: one gift goes into a blur and the other comes out of it.
++    static let top = crouch + rise
++    static let landing = crouch + rise + fall
++    static let end = landing + 0.95
++
++    struct Pose: Equatable {
++        /// Up, in parts of the hop's height.
++        var lift: CGFloat = 0
++        var width: CGFloat = 1
++        var height: CGFloat = 1
++    }
++
++    /// It gathers, leaps, falls and settles like something soft. `power` below 1 is a bounce on the spot.
++    static func pose(at t: Double, power: Double = 1) -> Pose {
++        guard t > 0, t < end else { return Pose() }
++        var lift = 0.0
++        var stretch = 1.0
++        if t < crouch {
++            stretch = 1 - 0.15 * sin(t / crouch * .pi / 2)
++        } else if t < top {
++            let p = (t - crouch) / rise
++            lift = 1 - (1 - p) * (1 - p)
++            let q = min(p / 0.6, 1)
++            stretch = p < 0.6 ? 0.85 + 0.24 * smooth(q) : 1.09 - 0.09 * sin((p - 0.6) / 0.4 * .pi / 2)
++        } else if t < landing {
++            let p = (t - top) / fall
++            lift = 1 - p * p
++            stretch = 1 + 0.07 * p
++        } else {
++            let p = t - landing
++            stretch = 1 + 0.07 * exp(-40 * p) - 0.25 * exp(-5.6 * p) * sin(2 * .pi * 2.5 * p)
++        }
++        stretch = 1 + (stretch - 1) * power
++        return Pose(lift: lift * power, width: 1 - (stretch - 1) * 0.72, height: stretch)
++    }
++
++    /// How much of the gift that leaves (`arriving` false) or comes is there: 1 sharp and whole, 0 gone into the blur.
++    static func presence(at t: Double, arriving: Bool) -> Double {
++        arriving ? smooth((t - (top - 2 / 60)) / (6 / 60)) : 1 - smooth((t - (top - 4 / 60)) / (6 / 60))
++    }
++
++    /// The new colour running out from under the gift that has landed: 0 nothing, 1 the whole screen.
++    static func flood(at t: Double) -> Double {
++        let p = clamped((t - landing) / (32 / 60))
++        return 1 - pow(1 - p, 2.6)
++    }
++
++    /// The landing throws the symbols out, the near ring first, a little past their places and back.
++    static func spread(at t: Double, ring: Int) -> Double {
++        let p = clamped((t - landing - Double(ring) * 2.5 / 60) / (34 / 60)) - 1
++        return 1 + 2.1 * p * p * p + 1.1 * p * p
++    }
++
++    private static func clamped(_ v: Double) -> Double { min(max(v, 0), 1) }
++    private static func smooth(_ v: Double) -> Double { let p = clamped(v); return p * p * (3 - 2 * p) }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftPageView.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftPageView.swift
+new file mode 100644
+index 0000000000..d27de929b2
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftPageView.swift	
+@@ -0,0 +1,88 @@
++import SwiftUI
++import WatchKit
++
++/// One gift over the whole screen, with the two things to do with it: wear it and put it on the watch face.
++struct GiftPageView: View {
++    let gift: CollectibleGift
++    let store: GiftsStore
++    let onSetAsFace: (FaceGift) -> Void
++
++    @State private var opened = Foundation.Date()
++    @State private var isWearing = false
++    @State private var wearFailed = false
++
++    private var ready: FaceGift? { store.faceGift(gift) }
++
++    var body: some View {
++        GeometryReader { proxy in
++            let metrics = GiftFaceMetrics(size: proxy.size)
++            ZStack {
++                GiftBackdropView(
++                    colors: gift.colors,
++                    symbol: ready.flatMap { GiftAnimations.shared.symbol($0.symbolURL) },
++                    symbols: metrics.symbols,
++                    centre: metrics.centre,
++                    glow: metrics.glow
++                )
++                if let ready {
++                    TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
++                        GiftModelView(url: ready.modelURL, side: metrics.model, time: timeline.date.timeIntervalSince(opened))
++                    }
++                    .position(metrics.centre)
++                    .transition(.blurReplace)
++                }
++            }
++            .animation(.smooth(duration: 0.3), value: ready)
++        }
++        .ignoresSafeArea()
++        .overlay(alignment: .bottom) {
++            Button {
++                guard let ready else { return }
++                WKInterfaceDevice.current().play(.success)
++                onSetAsFace(ready)
++            } label: {
++                Text("Set as Watch Face")
++                    .font(.system(size: 17, weight: .semibold))
++                    .lineLimit(1)
++                    .minimumScaleFactor(0.8)
++                    .frame(maxWidth: .infinity, minHeight: 38)
++            }
++            .buttonStyle(.plain)
++            .glassEffect(.regular.interactive(), in: Capsule())
++            .padding(.horizontal, 17)
++            .disabled(ready == nil)
++            .accessibilityIdentifier("setAsWatchFace")
++        }
++        .navigationTitle(gift.title)
++        .navigationBarTitleDisplayMode(.inline)
++        .toolbar {
++            ToolbarItem(placement: .topBarTrailing) {
++                Button {
++                    Task { await wear() }
++                } label: {
++                    if store.wornGiftId == gift.id {
++                        Image(systemName: "checkmark")
++                    } else {
++                        Image("GiftWear").renderingMode(.template)
++                    }
++                }
++                .disabled(isWearing)
++                .accessibilityLabel("Wear")
++            }
++        }
++        .alert("Couldn't wear this gift", isPresented: $wearFailed) {
++            Button("OK", role: .cancel) {}
++        } message: {
++            Text("Wearing a gift next to your name needs Telegram Premium.")
++        }
++        .onAppear { store.prepare(gift, priority: 16) }
++    }
++
++    private func wear() async {
++        isWearing = true
++        let worn = await store.wear(gift)
++        isWearing = false
++        WKInterfaceDevice.current().play(worn ? .success : .failure)
++        wearFailed = !worn
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftPattern.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftPattern.swift
+new file mode 100644
+index 0000000000..9af70679f9
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftPattern.swift	
+@@ -0,0 +1,62 @@
++import CoreGraphics
++import Foundation
++
++/// Where the symbols of a gift's backdrop stand: Telegram's own pattern, five rings of six round the model.
++///
++/// The numbers are the iPhone app's. On a face they follow the profile's cover (`PeerInfoCoverComponent`: rings 28 pt
++/// apart for a 136 pt model, odd rings turned by 30°), in a cell the gift cell (`GiftItemComponent`, 116.67 pt wide).
++enum GiftPattern {
++    struct Symbol: Identifiable, Equatable {
++        let id: Int
++        let ring: Int
++        /// From the middle of the model.
++        let x: CGFloat
++        let y: CGFloat
++        let side: CGFloat
++        let opacity: Double
++    }
++
++    private static let sides: [CGFloat] = [
++        20, 15, 20, 16, 20, 18, 17, 16, 17, 20, 15, 15, 15, 15, 16,
++        15, 18, 15, 18, 20, 17, 15, 18, 19, 17, 15, 19, 16, 16, 18
++    ].map { $0 / 21.58 }
++
++    /// The symbols round a model `side` points wide. `isQuiet` drops a symbol that would lie under the words.
++    static func face(model side: CGFloat, isQuiet: (CGPoint) -> Bool = { _ in false }) -> [Symbol] {
++        let k = side / 136
++        return rings { ring in
++            // The first ring stands a little further out than on the cover: on a small screen it hid behind the model.
++            let distance = (84 + 28 * CGFloat(ring)) * k
++            return (distance, 26 * k, 0.44 * Double(1 - distance / (209 * k)))
++        }.filter { !isQuiet(CGPoint(x: $0.x, y: $0.y)) }
++    }
++
++    static func cell(side: CGFloat) -> [Symbol] {
++        let k = side / 116.67
++        return rings { ring in
++            let distance = ((88 / 2 + 22) * 0.6 + 28 * 0.6 * CGFloat(ring)) * k
++            return (distance, 26 * 0.83 * k, 0.6 * Double(1 - distance / (116.67 * 0.75 * k)))
++        }
++    }
++
++    private static func rings(_ metrics: (Int) -> (distance: CGFloat, side: CGFloat, opacity: Double)) -> [Symbol] {
++        var result: [Symbol] = []
++        for ring in 0..<5 {
++            let m = metrics(ring)
++            guard m.opacity > 0.015 else { break }
++            for index in 0..<6 {
++                let angle = -CGFloat.pi / 2 + CGFloat(index) * .pi / 3 + (ring % 2 == 1 ? .pi / 6 : 0)
++                let id = ring * 6 + index
++                result.append(Symbol(
++                    id: id,
++                    ring: ring,
++                    x: cos(angle) * m.distance,
++                    y: sin(angle) * m.distance,
++                    side: m.side * sides[id],
++                    opacity: m.opacity
++                ))
++            }
++        }
++        return result
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsLoader.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsLoader.swift
+new file mode 100644
+index 0000000000..ab7e85dd3e
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsLoader.swift	
+@@ -0,0 +1,57 @@
++import Foundation
++import TDShim
++
++/// Seam between `GiftsStore` and TDLib, as `StickerPickerLoader` is for stickers.
++protocol GiftsLoader: Sendable {
++    func collectibleGifts(ownerId: Int64, offset: String) async throws -> ReceivedGifts
++    func wear(_ gift: CollectibleGift) async throws
++    func downloadFile(fileId: Int, priority: Int) async throws -> File
++}
++
++struct TDLibGiftsLoader: GiftsLoader {
++    let client: TDLibClient
++
++    func collectibleGifts(ownerId: Int64, offset: String) async throws -> ReceivedGifts {
++        try await client.getReceivedGifts(
++            businessConnectionId: nil,
++            collectionId: 0,
++            excludeHosted: false,
++            excludeNonUpgradable: true,
++            excludeSaved: false,
++            excludeUnlimited: true,
++            excludeUnsaved: false,
++            excludeUpgradable: true,
++            excludeUpgraded: false,
++            excludeWithoutColors: false,
++            limit: 50,
++            offset: offset,
++            ownerId: .messageSenderUser(.init(userId: ownerId)),
++            sortByPrice: false
++        )
++    }
++
++    func wear(_ gift: CollectibleGift) async throws {
++        // Only the id goes to the server; the rest is what TDLib shows until the answer comes.
++        _ = try await client.setEmojiStatus(emojiStatus: EmojiStatus(
++            expirationDate: 0,
++            type: .emojiStatusTypeUpgradedGift(.init(
++                backdropColors: UpgradedGiftBackdropColors(
++                    centerColor: gift.colors.center,
++                    edgeColor: gift.colors.edge,
++                    symbolColor: gift.colors.symbol,
++                    textColor: gift.colors.text
++                ),
++                giftName: "",
++                giftTitle: gift.title,
++                modelCustomEmojiId: 0,
++                symbolCustomEmojiId: 0,
++                upgradedGiftId: TdInt64(gift.id)
++            ))
++        ))
++    }
++
++    func downloadFile(fileId: Int, priority: Int) async throws -> File {
++        // synchronous=false → TDLib returns immediately and streams progress via updateFile.
++        try await client.downloadFile(fileId: fileId, limit: 0, offset: 0, priority: priority, synchronous: false)
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsStore.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsStore.swift
+new file mode 100644
+index 0000000000..a25581a3b6
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsStore.swift	
+@@ -0,0 +1,133 @@
++import Foundation
++import Observation
++import OSLog
++import TDShim
++
++enum GiftsLoadState: Equatable {
++    case idle
++    case loading
++    case loaded
++    case failed(String)
++}
++
++/// The account's collectible gifts, in the order of the profile, and the files of their animations.
++/// Owned by `TDClient`, which feeds it every update.
++@Observable
++@MainActor
++final class GiftsStore {
++    private(set) var gifts: [CollectibleGift] = []
++    private(set) var loadState: GiftsLoadState = .idle
++    /// The gift worn as the emoji status from this watch.
++    private(set) var wornGiftId: Int64?
++
++    private let loader: GiftsLoader
++    private let logger = Logger(subsystem: "org.telegram.TelegramWatch", category: "gifts")
++    private var ownerId: Int64?
++    private var files: [Int: File] = [:]
++    private var requestedFileIds: Set<Int> = []
++
++    init(loader: GiftsLoader, ownerId: Int64?) {
++        self.loader = loader
++        self.ownerId = ownerId
++    }
++
++    func setOwner(_ id: Int64) {
++        guard ownerId != id else { return }
++        ownerId = id
++        Task { await load() }
++    }
++
++    func handle(_ update: Update) {
++        // Every chat's photos come through here too; only the files asked for are kept.
++        if case .updateFile(let upd) = update, requestedFileIds.contains(upd.file.id) {
++            files[upd.file.id] = upd.file
++        }
++    }
++
++    // MARK: The list
++
++    func load() async {
++        guard let ownerId, loadState != .loading else { return }
++        loadState = .loading
++        var found: [CollectibleGift] = []
++        var offset = ""
++        do {
++            // A page can hold nothing that fits and still point at the next one.
++            repeat {
++                let page = try await loader.collectibleGifts(ownerId: ownerId, offset: offset)
++                found += page.gifts.compactMap(CollectibleGift.init)
++                offset = page.nextOffset
++                gifts = found
++            } while !offset.isEmpty && found.count < 200
++            loadState = .loaded
++        } catch {
++            logger.warning("getReceivedGifts failed: \(error.localizedDescription, privacy: .public)")
++            loadState = found.isEmpty ? .failed("Couldn't load gifts") : .loaded
++        }
++    }
++
++    // MARK: The files
++
++    func localURL(fileId: Int) -> URL? {
++        guard let file = files[fileId], file.local.isDownloadingCompleted, !file.local.path.isEmpty else { return nil }
++        return URL(fileURLWithPath: file.local.path)
++    }
++
++    func request(fileId: Int, priority: Int = 2) {
++        guard requestedFileIds.insert(fileId).inserted else { return }
++        Task { [logger, loader] in
++            do {
++                let file = try await loader.downloadFile(fileId: fileId, priority: priority)
++                // A file that is on the disk already comes back complete and gets no updateFile.
++                if self.files[fileId]?.local.isDownloadingCompleted != true {
++                    self.files[fileId] = file
++                }
++            } catch {
++                self.requestedFileIds.remove(fileId)
++                logger.warning("gift download fileId=\(fileId, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
++            }
++        }
++    }
++
++    func prepare(_ gift: CollectibleGift, priority: Int = 2) {
++        request(fileId: gift.modelFileId, priority: priority)
++        request(fileId: gift.symbolFileId, priority: priority)
++    }
++
++    func faceGift(_ gift: CollectibleGift) -> FaceGift? {
++        guard let model = localURL(fileId: gift.modelFileId), let symbol = localURL(fileId: gift.symbolFileId) else { return nil }
++        return FaceGift(gift: gift, modelURL: model, symbolURL: symbol)
++    }
++
++    // MARK: The face's tour
++
++    /// The gift after `id` whose animations are here, going round; nil when there is no other one to show yet.
++    func next(after id: Int64) -> FaceGift? {
++        let start = gifts.firstIndex { $0.id == id } ?? -1
++        return round(from: start).lazy.filter { $0.id != id }.compactMap(faceGift).first
++    }
++
++    /// Fetches the two gifts after `id` ahead of time, so that a tap on the face does not have to wait.
++    func prepareNext(after id: Int64) {
++        let start = gifts.firstIndex { $0.id == id } ?? -1
++        for gift in round(from: start).prefix(2) { prepare(gift, priority: 8) }
++    }
++
++    private func round(from index: Int) -> [CollectibleGift] {
++        guard !gifts.isEmpty else { return [] }
++        return (1...gifts.count).map { gifts[(index + $0) % gifts.count] }
++    }
++
++    // MARK: Wearing
++
++    func wear(_ gift: CollectibleGift) async -> Bool {
++        do {
++            try await loader.wear(gift)
++            wornGiftId = gift.id
++            return true
++        } catch {
++            logger.warning("setEmojiStatus failed: \(error.localizedDescription, privacy: .public)")
++            return false
++        }
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsView.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsView.swift
+new file mode 100644
+index 0000000000..5c7d72231d
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/GiftsView.swift	
+@@ -0,0 +1,104 @@
++import SwiftUI
++
++/// The collectible gifts of the account, two in a row. A tap opens one out of its cell.
++struct GiftsView: View {
++    let store: GiftsStore
++    let onSetAsFace: (FaceGift) -> Void
++
++    @State private var opened: CollectibleGift?
++    @Namespace private var cells
++
++    private let columns = [GridItem(.flexible(), spacing: 4), GridItem(.flexible(), spacing: 4)]
++
++    var body: some View {
++        ScrollView {
++            if store.gifts.isEmpty {
++                empty.frame(maxWidth: .infinity, minHeight: 120)
++            } else {
++                LazyVGrid(columns: columns, spacing: 4) {
++                    ForEach(store.gifts) { gift in
++                        Button { opened = gift } label: {
++                            GiftCellView(gift: gift, store: store)
++                        }
++                        .buttonStyle(GiftCellButtonStyle())
++                        .matchedTransitionSource(id: gift.id, in: cells)
++                    }
++                }
++                .padding(.horizontal, 2)
++            }
++        }
++        .navigationTitle {
++            Text("Gifts").foregroundStyle(Color.accentColor)
++        }
++        .navigationBarTitleDisplayMode(.inline)
++        .navigationDestination(item: $opened) { gift in
++            GiftPageView(gift: gift, store: store, onSetAsFace: onSetAsFace)
++                .navigationTransition(.zoom(sourceID: gift.id, in: cells))
++        }
++        .task {
++            if store.gifts.isEmpty { await store.load() }
++        }
++        .accessibilityIdentifier("giftsView")
++    }
++
++    @ViewBuilder
++    private var empty: some View {
++        switch store.loadState {
++        case .failed(let message):
++            VStack(spacing: 8) {
++                Text(message).foregroundStyle(.secondary)
++                Button("Retry") { Task { await store.load() } }
++            }
++        case .loaded:
++            Text("No collectible gifts yet")
++                .multilineTextAlignment(.center)
++                .foregroundStyle(.secondary)
++        case .idle, .loading:
++            LoadingView(label: "Loading gifts…")
++        }
++    }
++}
++
++/// A gift as the iPhone's gift cell has it: the backdrop, the pattern and the model. It stands still, as the
++/// stickers of the picker do: a whole grid of playing animations is too much for a watch.
++struct GiftCellView: View {
++    let gift: CollectibleGift
++    let store: GiftsStore
++
++    var body: some View {
++        GeometryReader { proxy in
++            let side = proxy.size.width
++            // The model takes 88 of the cell's 116.67 points.
++            let model = side * 88 / 116.67
++            ZStack {
++                GiftBackdropView(
++                    colors: gift.colors,
++                    symbol: store.localURL(fileId: gift.symbolFileId).flatMap { GiftAnimations.shared.symbol($0) },
++                    symbols: GiftPattern.cell(side: side),
++                    centre: CGPoint(x: side / 2, y: side / 2),
++                    glow: side / 2
++                )
++                if let url = store.localURL(fileId: gift.modelFileId), let image = GiftAnimations.shared.still(url, side: model) {
++                    Image(uiImage: image)
++                        .resizable()
++                        .scaledToFit()
++                        .frame(width: model, height: model)
++                        .transition(.blurReplace)
++                }
++            }
++            .animation(.smooth(duration: 0.3), value: store.localURL(fileId: gift.modelFileId))
++        }
++        .aspectRatio(1, contentMode: .fit)
++        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
++        .onAppear { store.prepare(gift) }
++        .accessibilityLabel(Text(verbatim: "\(gift.title) #\(gift.number)"))
++    }
++}
++
++private struct GiftCellButtonStyle: ButtonStyle {
++    func makeBody(configuration: Configuration) -> some View {
++        configuration.label
++            .scaleEffect(configuration.isPressed ? 0.95 : 1)
++            .animation(.smooth(duration: 0.2), value: configuration.isPressed)
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Gifts/WristTilt.swift b/Telegram/WatchApp/tgwatch Watch App/Gifts/WristTilt.swift
+new file mode 100644
+index 0000000000..e679723133
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Gifts/WristTilt.swift	
+@@ -0,0 +1,39 @@
++import CoreMotion
++import Foundation
++
++/// How far the wrist has turned from where it has been resting, −1…1 on both axes.
++///
++/// The rest position follows the wrist slowly, so the pattern comes back to its place however the arm is held. The
++/// value is read by a view that redraws on its own clock, so nothing is published.
++@MainActor
++final class WristTilt {
++    private(set) var value: CGSize = .zero
++
++    private let manager = CMMotionManager()
++    private var rest: (x: Double, y: Double)?
++
++    func start() {
++        guard manager.isDeviceMotionAvailable, !manager.isDeviceMotionActive else { return }
++        manager.deviceMotionUpdateInterval = 1.0 / 30
++        manager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
++            guard let gravity = motion?.gravity else { return }
++            MainActor.assumeIsolated { self?.take(x: gravity.x, y: gravity.y) }
++        }
++    }
++
++    func stop() {
++        manager.stopDeviceMotionUpdates()
++        rest = nil
++        value = .zero
++    }
++
++    private func take(x: Double, y: Double) {
++        var rest = rest ?? (x, y)
++        rest.x += (x - rest.x) * 0.012      // ≈ 2.8 s at 30 updates a second
++        rest.y += (y - rest.y) * 0.012
++        self.rest = rest
++        func reach(_ v: Double) -> Double { tanh(v * 2.2) }
++        value.width += (reach(x - rest.x) - value.width) * 0.25
++        value.height += (reach(rest.y - y) - value.height) * 0.25
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Menu/ContactsView.swift b/Telegram/WatchApp/tgwatch Watch App/Menu/ContactsView.swift
+new file mode 100644
+index 0000000000..5a9715f520
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Menu/ContactsView.swift	
+@@ -0,0 +1,58 @@
++import SwiftUI
++import TDShim
++
++/// The people among the chats, by name. A tap opens the chat, as in the chat list.
++struct ContactsView: View {
++    let store: ChatListStore
++
++    @Environment(TDClient.self) private var client
++    @State private var opener = ChatOpener()
++
++    private var people: [ChatRow] {
++        store.chats
++            .filter {
++                guard case .chatTypePrivate = $0.chatType else { return false }
++                return $0.avatar.kind == .normal
++            }
++            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
++    }
++
++    var body: some View {
++        List {
++            if people.isEmpty {
++                Text("No contacts yet")
++                    .foregroundStyle(.secondary)
++                    .frame(maxWidth: .infinity, minHeight: 120)
++                    .listRowBackground(Color.clear)
++            }
++            ForEach(people) { row in
++                Button {
++                    opener.open(row, makeStore: client.makeChatHistoryStore)
++                } label: {
++                    HStack(spacing: 8) {
++                        AvatarView(
++                            avatar: row.avatar,
++                            onRequestDownload: { store.requestFileDownload(fileId: $0) },
++                            onCancelDownload: { store.cancelFileDownload(fileId: $0) },
++                            size: 28
++                        )
++                        Text(row.title)
++                            .font(.system(size: 16, weight: .semibold))
++                            .lineLimit(1)
++                        Spacer(minLength: 0)
++                    }
++                }
++                .listRowInsets(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10))
++            }
++        }
++        .listStyle(.plain)
++        .navigationTitle {
++            Text("Contacts").foregroundStyle(Color.accentColor)
++        }
++        .navigationBarTitleDisplayMode(.inline)
++        .navigationDestination(item: $opener.target) { target in
++            MessageListView(row: target.row, store: target.store)
++        }
++        .accessibilityIdentifier("contactsView")
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/Menu/MenuView.swift b/Telegram/WatchApp/tgwatch Watch App/Menu/MenuView.swift
+new file mode 100644
+index 0000000000..cdd7a99255
+--- /dev/null
++++ b/Telegram/WatchApp/tgwatch Watch App/Menu/MenuView.swift	
+@@ -0,0 +1,171 @@
++import SwiftUI
++import TDShim
++
++/// The first screen: the person on top and the parts of the app under it, as Settings on the iPhone.
++struct MenuView: View {
++    let chatList: ChatListStore
++    let gifts: GiftsStore
++    let face: GiftFaceStore
++
++    @Environment(TDClient.self) private var client
++    @State private var route: Route?
++    @State private var noteGift: FaceGift?
++
++    private enum Route: Hashable, Identifiable {
++        case accounts, chats, gifts, contacts
++        var id: Self { self }
++    }
++
++    var body: some View {
++        NavigationStack {
++            List {
++                if let me = client.me {
++                    row(.accounts) { ProfileRowLabel(user: me, gifts: gifts) }
++                }
++                row(.chats) {
++                    MenuRowLabel(title: "Chats", image: "MenuChats", colors: [0x0A84FF], badge: unreadChats)
++                }
++                row(.gifts) {
++                    MenuRowLabel(
++                        title: "Gifts",
++                        image: "MenuGifts",
++                        colors: [0x3BA1F2, 0x39B3B4, 0x34C27D],
++                        value: gifts.gifts.isEmpty ? nil : "\(gifts.gifts.count)"
++                    )
++                }
++                row(.contacts) {
++                    MenuRowLabel(title: "Contacts", image: "MenuContacts", colors: [0x5E5CE6])
++                }
++            }
++            .listStyle(.plain)
++            .navigationTitle {
++                Text("Telegram").foregroundStyle(Color.accentColor)
++            }
++            .navigationBarTitleDisplayMode(.inline)
++            .toolbar(.visible, for: .navigationBar)
++            .navigationDestination(item: $route) { route in
++                switch route {
++                case .accounts: AccountsListView()
++                case .chats: ChatListView(store: chatList)
++                case .gifts: GiftsView(store: gifts, onSetAsFace: setAsFace)
++                case .contacts: ContactsView(store: chatList)
++                }
++            }
++        }
++        .sheet(item: $noteGift) { gift in
++            GiftFaceNoteView {
++                face.hasSeenNote = true
++                noteGift = nil
++                showFace(gift)
++            }
++        }
++        .task {
++            if gifts.loadState == .idle { await gifts.load() }
++        }
++        .accessibilityIdentifier("menuView")
++    }
++
++    private func row(_ to: Route, @ViewBuilder label: () -> some View) -> some View {
++        Button { route = to } label: { label() }
++            .listRowInsets(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 12))
++            .accessibilityIdentifier("menu.\(to)")
++    }
++
++    private var unreadChats: Int {
++        chatList.chats.lazy.filter { $0.unreadCount > 0 && !$0.isMuted }.count
++    }
++
++    private func setAsFace(_ gift: FaceGift) {
++        if face.hasSeenNote {
++            showFace(gift)
++        } else {
++            noteGift = gift
++        }
++    }
++
++    private func showFace(_ gift: FaceGift) {
++        guard face.set(gift) else { return }
++        withAnimation(.smooth(duration: 0.45)) { face.show() } completion: {
++            // Behind the face, out of sight: a swipe away from it comes back to the menu.
++            route = nil
++        }
++    }
++}
++
++/// One row: the iPhone's icon tile, the title, and a badge or a number at the end.
++private struct MenuRowLabel: View {
++    let title: String
++    let image: String
++    let colors: [Int]
++    var badge = 0
++    var value: String? = nil
++
++    var body: some View {
++        HStack(spacing: 10) {
++            RoundedRectangle(cornerRadius: 7, style: .continuous)
++                .fill(LinearGradient(colors: colors.map(Color.init(giftColor:)), startPoint: .topLeading, endPoint: .bottomTrailing))
++                .overlay {
++                    Image(image)
++                        .renderingMode(.template)
++                        .resizable()
++                        .scaledToFit()
++                        .foregroundStyle(.white)
++                }
++                .frame(width: 28, height: 28)
++            Text(title)
++                .font(.body)
++                .lineLimit(1)
++            Spacer(minLength: 4)
++            if badge > 0 {
++                Text("\(badge)")
++                    .font(.system(size: 13, weight: .semibold))
++                    .monospacedDigit()
++                    .padding(.horizontal, 5)
++                    .frame(minWidth: 20, minHeight: 20)
++                    .background(Capsule().fill(Color.accentColor))
++                    .foregroundStyle(.white)
++            } else if let value {
++                Text(value).foregroundStyle(.secondary)
++            }
++        }
++    }
++}
++
++private struct ProfileRowLabel: View {
++    let user: User
++    let gifts: GiftsStore
++
++    private var name: String {
++        [user.firstName, user.lastName].filter { !$0.isEmpty }.joined(separator: " ")
++    }
++
++    private var avatar: AvatarVisual {
++        let photo = user.profilePhoto
++        return AvatarVisual(
++            kind: .normal,
++            initials: avatarInitials(from: name),
++            colorIndex: paletteIndex(for: user.id),
++            photoFileId: photo?.small.id,
++            photoLocalPath: photo.flatMap { gifts.localURL(fileId: $0.small.id)?.path },
++            mini: photo?.minithumbnail?.data
++        )
++    }
++
++    var body: some View {
++        HStack(spacing: 8) {
++            AvatarView(avatar: avatar, onRequestDownload: { gifts.request(fileId: $0) }, size: 34)
++            VStack(alignment: .leading, spacing: 1) {
++                Text(name)
++                    .font(.system(size: 17, weight: .semibold))
++                    .lineLimit(1)
++                if let username = user.usernames?.activeUsernames.first {
++                    Text(verbatim: "@\(username)")
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                        .lineLimit(1)
++                }
++            }
++            Spacer(minLength: 0)
++        }
++    }
++}
+diff --git a/Telegram/WatchApp/tgwatch Watch App/TDClient.swift b/Telegram/WatchApp/tgwatch Watch App/TDClient.swift
+index 1068f36b5e..ab00da49a9 100644
+--- a/Telegram/WatchApp/tgwatch Watch App/TDClient.swift	
++++ b/Telegram/WatchApp/tgwatch Watch App/TDClient.swift	
+@@ -38,6 +38,9 @@ final class TDClient {
+     private(set) var lastError: String? = nil
+     let userNames = UserNamesStore()
+     private(set) var chatList: ChatListStore? = nil
++    private(set) var gifts: GiftsStore? = nil
++    /// The gift on the watch face. It is there before the account has connected.
++    let giftFace: GiftFaceStore
+     private(set) var activeHistory: ChatHistoryStore? = nil
+ 
+     func setActiveHistory(_ store: ChatHistoryStore?) {
+@@ -49,6 +52,24 @@ final class TDClient {
+         return TDLibChatHistoryLoader(client: client)
+     }
+ 
++    /// The history a chat is opened with, from the chat list and from the contacts.
++    func makeChatHistoryStore(for row: ChatRow) -> ChatHistoryStore? {
++        guard let loader = makeChatHistoryLoader() else { return nil }
++        return ChatHistoryStore(
++            chatId: row.id,
++            chatType: row.chatType,
++            lastReadInboxMessageId: row.lastReadInboxMessageId,
++            lastReadOutboxMessageId: row.lastReadOutboxMessageId,
++            unreadCount: row.unreadCount,
++            lastMessageId: row.lastMessageId,
++            loader: loader,
++            selfUserId: me?.id,
++            userNames: userNames,
++            draftText: row.draftText,
++            coalesceUpdates: true
++        )
++    }
++
+     private(set) var activeStickerPicker: StickerPickerStore? = nil
+ 
+     func setActiveStickerPicker(_ store: StickerPickerStore?) {
+@@ -92,6 +113,7 @@ final class TDClient {
+ 
+     init(account: Account, manager: TDLibClientManager, delegate: TDClientLifecycleDelegate) {
+         self.account = account
++        self.giftFace = GiftFaceStore(accountId: account.id)
+         self.manager = manager
+         self.delegate = delegate
+     }
+@@ -247,9 +269,14 @@ final class TDClient {
+                         coalesceUpdates: true
+                     )
+                 }
++                if gifts == nil, let client {
++                    gifts = GiftsStore(loader: TDLibGiftsLoader(client: client), ownerId: me?.id)
++                }
+             }
+             if case .loggingOut = mapped {
+                 chatList = nil
++                gifts = nil
++                giftFace.clear()
+                 activeHistory = nil
+                 activeStickerPicker = nil
+                 armStuckLoggingOutWatchdog()
+@@ -259,6 +286,7 @@ final class TDClient {
+             }
+             if case .closed = mapped {
+                 chatList = nil
++                gifts = nil
+                 activeHistory = nil
+                 activeStickerPicker = nil
+                 resumeClosingIfPending()
+@@ -268,6 +296,7 @@ final class TDClient {
+ 
+         userNames.handle(update)
+         chatList?.handle(update)
++        gifts?.handle(update)
+         activeHistory?.handle(update)
+         activeStickerPicker?.handle(update)
+     }
+@@ -357,6 +386,8 @@ final class TDClient {
+ 
+         me = nil
+         chatList = nil
++        gifts = nil
++        giftFace.clear()
+         activeHistory = nil
+         activeStickerPicker = nil
+         hasSentTdlibParameters = false
+@@ -410,6 +441,7 @@ final class TDClient {
+                     guard let self else { return }
+                     self.me = user
+                     self.chatList?.setSelfUserId(user.id)
++                    self.gifts?.setOwner(user.id)
+                     self.delegate?.tdClient(self, didFetchMe: user)
+                 }
+             } catch {
+diff --git a/Telegram/WatchApp/tgwatch.xcodeproj/project.pbxproj b/Telegram/WatchApp/tgwatch.xcodeproj/project.pbxproj
+index ac34cf16c3..48bc9885ed 100644
+--- a/Telegram/WatchApp/tgwatch.xcodeproj/project.pbxproj
++++ b/Telegram/WatchApp/tgwatch.xcodeproj/project.pbxproj
+@@ -18,15 +18,21 @@
+ 		0EC6EE1E219B9104BED3A416 /* VoiceEditorWaveform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 476DE752E0B2EC45A48114F0 /* VoiceEditorWaveform.swift */; };
+ 		11F6B5A10EFBBAFB10C8DBFE /* LottieAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC83B10E8C4450B4414381A4 /* LottieAnimationView.swift */; };
+ 		12810A4953467A087E07DD3F /* OpusKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4A4F9C233953209CE4C3DB1A /* OpusKit */; };
++		161C5544954778E6F31AFD1F /* GiftHop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2517D55FB4086499C5762F58 /* GiftHop.swift */; };
+ 		1773B32101D7CB51E65BE91B /* PhotoVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0240D336BD11E2613A457C43 /* PhotoVisual.swift */; };
++		17ADEFDE9703296B3E251868 /* GiftBackdropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 420DCA309329D6227F7D5D22 /* GiftBackdropView.swift */; };
+ 		1D1502C120B3AF8B91C1A91D /* AVRecordingBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9127473C7DAD18736234B3 /* AVRecordingBackend.swift */; };
+ 		1D4E75A6F594617ACD668616 /* SampleStickers in Resources */ = {isa = PBXBuildFile; fileRef = 72755AB1D5DB932DDC3CE2D3 /* SampleStickers */; };
+ 		1F7CEC07D0DBC5FD130AF942 /* AccountBootstrapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377FDFE2ED14BCD51D22429F /* AccountBootstrapView.swift */; };
+ 		20167DF49E7A2E543B274E76 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A065521FE790E0BF29D1B3B6 /* Secrets.swift */; };
+ 		20863684FA2F51495BB2A9A3 /* AccountsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148D11BBC0B40441DCC8EA0A /* AccountsListView.swift */; };
++		256977B8C70256D3BFCB6D8E /* WristTilt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4717D7DE60D11E0CDCC48EC3 /* WristTilt.swift */; };
+ 		25F6B3EFED8EDDD9983CB0F7 /* PollVoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0F4F15CB43635717B31B92 /* PollVoteView.swift */; };
+ 		2A0FDF9EF2B8BE9F4C46FD4C /* RLottieKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5083D73573D84E386C2E3B4C /* RLottieKit */; };
++		2B02AF123B7B656D176B5C9C /* GiftFaceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91A319044523F3479A305CE9 /* GiftFaceStore.swift */; };
++		2C3E07366406623768F49AF5 /* GiftFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC0AC40E39198AB97D5AB48 /* GiftFaceView.swift */; };
+ 		2E2B46A1FFFDC24F47FF33D4 /* ChatOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED3696C9BA38845E621A1B67 /* ChatOpener.swift */; };
++		35486053127038786A06EF79 /* GiftPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A6D19E869A45E77B29B3A8 /* GiftPageView.swift */; };
+ 		3679D6EA591522207E69F8A5 /* ChatListTimestamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCDFBD19F9CAA87E938BADC /* ChatListTimestamp.swift */; };
+ 		39A386FFBD00EEE14B2B33D5 /* MessageFormatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09479749C40E78AD852AF8B /* MessageFormatters.swift */; };
+ 		3BA42E87FCC662196BB80B64 /* MessageRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F01C7C9A4B9948C0BB710E2 /* MessageRow.swift */; };
+@@ -42,9 +48,11 @@
+ 		5D217805BCCE97B2A4B14F2B /* VoiceNoteBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D479FDCEDD7792FC03E7DE03 /* VoiceNoteBubbleView.swift */; };
+ 		5DF5B3342BFBC50C1E211068 /* StickerBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99A867714B28B54D5B3DF98 /* StickerBubbleView.swift */; };
+ 		5E9A6B94F1B917CB849B3EBC /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B32555B3686A7A4884B215 /* AvatarView.swift */; };
++		600CB0007007D261B70CC398 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56C88A700A3DA5334EB26572 /* MenuView.swift */; };
+ 		62E23F09E892DE847642EDB1 /* EmojiText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB3C8238D41374CBAC66303 /* EmojiText.swift */; };
+ 		641846C985430AD34793F0D3 /* ReplyHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F595E3DA02BF871A797A649A /* ReplyHeader.swift */; };
+ 		6475073E5937A447F70599A8 /* StickerCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3496CF0F6E1D25422AF9DB0 /* StickerCellView.swift */; };
++		65DA19A48686470BCD3E5F76 /* CollectibleGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = B58A2CBAF5AC48099C4CDDC8 /* CollectibleGift.swift */; };
+ 		69AC5285D7EC946091521E65 /* WebPStickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFD9DBB81D8F2028DAE6CF8 /* WebPStickerView.swift */; };
+ 		6A7C61DC675315A5928461BC /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B605DE4F9A80E15250C5D693 /* MessageBubbleView.swift */; };
+ 		6AA9F0DA20077AB00256E225 /* MessageRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7889969AFF462911B9828843 /* MessageRowView.swift */; };
+@@ -70,7 +78,9 @@
+ 		8F863F799330257D25F04D64 /* LocationSendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B9831274FA56126E3F5A42 /* LocationSendView.swift */; };
+ 		939315A8C737DB06ED040E4F /* VideoBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0386BF4C7B1D4BDAE0B73509 /* VideoBubbleView.swift */; };
+ 		93A8BCCF8EE61D81215359A9 /* VoiceRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97ADF582CAB9B2D6C9E091EC /* VoiceRecorder.swift */; };
++		93CDB0F3EDCA40DE61BBF2AF /* GiftAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60540D2B59B621C6C58F7378 /* GiftAnimation.swift */; };
+ 		99F0C429392E04F83F9935B2 /* StickerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22AAEA9EF0EC8A548BB916EC /* StickerRow.swift */; };
++		9CBD242D70EF8DAE055DEB67 /* ContactsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DAD4E5AE0B5F8EDBEC6921 /* ContactsView.swift */; };
+ 		9D232B81EAE7720972261B34 /* tgwatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4BDBD692A424C5C24D61B4F /* tgwatchApp.swift */; };
+ 		9FC324F2FEBBDF3C24360CA3 /* LocationBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 596AF8BF88C38D2018397A33 /* LocationBubbleView.swift */; };
+ 		A0899809BBC92D1563AC4160 /* ReplyBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7584BF25A84BAD24AB992A79 /* ReplyBar.swift */; };
+@@ -80,7 +90,9 @@
+ 		A8EF6F72C78B619893C05AFE /* ChatPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3448938C1F69F0D9DE679238 /* ChatPreview.swift */; };
+ 		AA3F067A7BC4CDA579CFFC39 /* PollVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE4D691106D7EA2FEE35F37F /* PollVisual.swift */; };
+ 		AAE21A407D0201F0A8630FD9 /* AccountManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B6E36BD1D21CA9073903BF /* AccountManager.swift */; };
++		AC17A982CF54F1533DF556BC /* GiftsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324279510E8B0EEE5321C42B /* GiftsStore.swift */; };
+ 		B14FB831F58FBE797B2E5E22 /* UnreadDividerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677A0F85CE4C41873A7774C2 /* UnreadDividerView.swift */; };
++		B4A053B0D7B645C20EB9DB83 /* GiftsLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0ECA82760C37A803A1E329 /* GiftsLoader.swift */; };
+ 		B60D32384AEF65DF99757144 /* PasswordEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E86853697764EDEB0866DA2 /* PasswordEntryView.swift */; };
+ 		B777F8B2ACBABCC223BE25A4 /* VoiceRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 604A4F1FAB5820C300C709D5 /* VoiceRecordView.swift */; };
+ 		B79AB6E8675A1A32B8DD9E4A /* UnsupportedBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8545CFD4F2B01CDACB225974 /* UnsupportedBubbleView.swift */; };
+@@ -97,11 +109,13 @@
+ 		CBA3FEDEEA413559F700B6E3 /* BubbleShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD18F48DC98A3857B32BBC6F /* BubbleShape.swift */; };
+ 		D1082945B5785B08F820FB78 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93535C2021AB2E7B17F593AA /* LoadingView.swift */; };
+ 		D1E96E63A3AE93646AD3F532 /* AudioBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3B71804A398A0100375E86 /* AudioBubbleView.swift */; };
++		D36EF32B7F6B4B88965F5538 /* GiftFaceNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E1C0DF7E6D139732206184D /* GiftFaceNoteView.swift */; };
+ 		D5515C5A9286E0372DBFB7F9 /* QRCodeGenerator in Frameworks */ = {isa = PBXBuildFile; productRef = FD6A04697FEA6C4614973F19 /* QRCodeGenerator */; };
+ 		DC1BB1D3B075945C5668EC61 /* MessageListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EA750417DF3AD62C7B788F6 /* MessageListView.swift */; };
+ 		DD9FB33F951CC225F8D5B3EE /* UserNamesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63843FEEB957FF475FF41D6 /* UserNamesStore.swift */; };
+ 		DDB206E2134B52F472D5E9FE /* TDClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB5C5FEFC91B0D5FDF164032 /* TDClient.swift */; };
+ 		E037E3EA9827C286D724E0C0 /* PhotoViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78DB439A3F9A5EA35ECDFB86 /* PhotoViewerView.swift */; };
++		E252940B050C515618C128A2 /* GiftsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DD43B0C363A676C2FC3CB20 /* GiftsView.swift */; };
+ 		E48523AFA2E23409CC0C2C2C /* ChatRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1932CC94F39BD57A56E59C08 /* ChatRow.swift */; };
+ 		EB1486FA24BEE9E973D9679C /* StickerPickerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D02F1B6E53745C3D7900554D /* StickerPickerStore.swift */; };
+ 		EE2D34F61EAF165651914325 /* FolderPillBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45F5EE457DA36FD2FCDF6562 /* FolderPillBar.swift */; };
+@@ -113,6 +127,7 @@
+ 		F8F834C103DB1A687BFD54B8 /* FolderPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C34577A65DD579BCCD1888C /* FolderPill.swift */; };
+ 		F917BC9D348452D168998A84 /* TDShim in Frameworks */ = {isa = PBXBuildFile; productRef = 36B07FC482F9E6A9D62DB94F /* TDShim */; };
+ 		F95C046A6C043344F0955815 /* QrLinkPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA96A6FDE6FBC1F2054E82A /* QrLinkPublisher.swift */; };
++		F96FE4C7947C5115E428F6A0 /* GiftPattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F53FBA02A7E94EC6A00500 /* GiftPattern.swift */; };
+ 		FB05A240DD234EA077E9B692 /* ChatListKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0F1DD19A57CC68887E4F98 /* ChatListKey.swift */; };
+ 		FB3861C5B3036FACA2188A43 /* AudioPlaybackController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DAB96C768DF82BCF185BAE2 /* AudioPlaybackController.swift */; };
+ 		FC110506EAA6FA010E83F407 /* ReplyFormatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCE599C8D50EE8832B4A797 /* ReplyFormatters.swift */; };
+@@ -133,30 +148,39 @@
+ 		20DF1E1C15EBF3931AC3843C /* VideoVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoVisual.swift; sourceTree = "<group>"; };
+ 		22AAEA9EF0EC8A548BB916EC /* StickerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerRow.swift; sourceTree = "<group>"; };
+ 		23B6E36BD1D21CA9073903BF /* AccountManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountManager.swift; sourceTree = "<group>"; };
++		2517D55FB4086499C5762F58 /* GiftHop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftHop.swift; sourceTree = "<group>"; };
+ 		29C2B6C3E8643BAF27074570 /* ChatRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRowView.swift; sourceTree = "<group>"; };
+ 		2C34577A65DD579BCCD1888C /* FolderPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPill.swift; sourceTree = "<group>"; };
+ 		2E7405292B1E44847A760AC5 /* VoicePlaybackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePlaybackController.swift; sourceTree = "<group>"; };
++		324279510E8B0EEE5321C42B /* GiftsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftsStore.swift; sourceTree = "<group>"; };
+ 		3448938C1F69F0D9DE679238 /* ChatPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatPreview.swift; sourceTree = "<group>"; };
+ 		35B32555B3686A7A4884B215 /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarView.swift; sourceTree = "<group>"; };
+ 		36FCB0CB6A9A867B1E8BD673 /* OpusKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = OpusKit; path = Packages/OpusKit; sourceTree = SOURCE_ROOT; };
+ 		377FDFE2ED14BCD51D22429F /* AccountBootstrapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountBootstrapView.swift; sourceTree = "<group>"; };
+ 		3B4D75BC5502D8D705E859FB /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
+ 		3DAB96C768DF82BCF185BAE2 /* AudioPlaybackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackController.swift; sourceTree = "<group>"; };
++		3E1C0DF7E6D139732206184D /* GiftFaceNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftFaceNoteView.swift; sourceTree = "<group>"; };
+ 		3E86853697764EDEB0866DA2 /* PasswordEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordEntryView.swift; sourceTree = "<group>"; };
+ 		3EEAE6237003C5CDA788E928 /* BubbleStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleStyle.swift; sourceTree = "<group>"; };
++		420DCA309329D6227F7D5D22 /* GiftBackdropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftBackdropView.swift; sourceTree = "<group>"; };
+ 		42427DC1E64A2F55DE8BE345 /* AccountRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountRegistry.swift; sourceTree = "<group>"; };
+ 		446700A42BE8453DA4038145 /* WaveformPacker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformPacker.swift; sourceTree = "<group>"; };
+ 		45F5EE457DA36FD2FCDF6562 /* FolderPillBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPillBar.swift; sourceTree = "<group>"; };
++		4717D7DE60D11E0CDCC48EC3 /* WristTilt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristTilt.swift; sourceTree = "<group>"; };
+ 		476DE752E0B2EC45A48114F0 /* VoiceEditorWaveform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEditorWaveform.swift; sourceTree = "<group>"; };
+ 		4A6F6CB0F23C3C64FB122393 /* ClosedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosedView.swift; sourceTree = "<group>"; };
+ 		4DB3C8238D41374CBAC66303 /* EmojiText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiText.swift; sourceTree = "<group>"; };
+ 		4E049ECC956A583A92C5C7CB /* SecretsValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecretsValidator.swift; sourceTree = "<group>"; };
+ 		53B9831274FA56126E3F5A42 /* LocationSendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSendView.swift; sourceTree = "<group>"; };
++		56C88A700A3DA5334EB26572 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+ 		596AF8BF88C38D2018397A33 /* LocationBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationBubbleView.swift; sourceTree = "<group>"; };
++		5BC0AC40E39198AB97D5AB48 /* GiftFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftFaceView.swift; sourceTree = "<group>"; };
+ 		5D3A8FBA5EBDBFDE5AA2FFEC /* QrLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrLoginView.swift; sourceTree = "<group>"; };
+ 		5EA750417DF3AD62C7B788F6 /* MessageListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageListView.swift; sourceTree = "<group>"; };
+ 		604A4F1FAB5820C300C709D5 /* VoiceRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecordView.swift; sourceTree = "<group>"; };
++		60540D2B59B621C6C58F7378 /* GiftAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftAnimation.swift; sourceTree = "<group>"; };
+ 		60F8F618BC10DFE08DCBC8C7 /* RLottieKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RLottieKit; path = Packages/RLottieKit; sourceTree = SOURCE_ROOT; };
++		62A6D19E869A45E77B29B3A8 /* GiftPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftPageView.swift; sourceTree = "<group>"; };
+ 		674916153E803CA73D43BE6C /* BubbleMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleMetrics.swift; sourceTree = "<group>"; };
+ 		677A0F85CE4C41873A7774C2 /* UnreadDividerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnreadDividerView.swift; sourceTree = "<group>"; };
+ 		68256665FAE596E6E1E18347 /* LocationVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationVisual.swift; sourceTree = "<group>"; };
+@@ -179,20 +203,24 @@
+ 		8D49A955BB3D23881CE8E150 /* VideoNoteVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoNoteVisual.swift; sourceTree = "<group>"; };
+ 		8F01C7C9A4B9948C0BB710E2 /* MessageRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageRow.swift; sourceTree = "<group>"; };
+ 		9196F9ED24A5500CE7A073D9 /* StickerPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerPickerView.swift; sourceTree = "<group>"; };
++		91A319044523F3479A305CE9 /* GiftFaceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftFaceStore.swift; sourceTree = "<group>"; };
+ 		93535C2021AB2E7B17F593AA /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+ 		97ADF582CAB9B2D6C9E091EC /* VoiceRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecorder.swift; sourceTree = "<group>"; };
+ 		9A73BF3FB58AE7A1F8891DB8 /* VideoNotePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoNotePlayerView.swift; sourceTree = "<group>"; };
+ 		9BFBE65008CE5037F6DF19A1 /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
+ 		9C3B71804A398A0100375E86 /* AudioBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioBubbleView.swift; sourceTree = "<group>"; };
+ 		9C5E645A6F575F72C3B7839D /* CachedChat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedChat.swift; sourceTree = "<group>"; };
++		9DD43B0C363A676C2FC3CB20 /* GiftsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftsView.swift; sourceTree = "<group>"; };
+ 		9E5F4E8DCEFAFB514361761C /* AuthState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthState.swift; sourceTree = "<group>"; };
+ 		A065521FE790E0BF29D1B3B6 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
++		A0F53FBA02A7E94EC6A00500 /* GiftPattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftPattern.swift; sourceTree = "<group>"; };
+ 		A1131A5FC4707D20BFB5E95B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+ 		A4BDBD692A424C5C24D61B4F /* tgwatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tgwatchApp.swift; sourceTree = "<group>"; };
+ 		A63843FEEB957FF475FF41D6 /* UserNamesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserNamesStore.swift; sourceTree = "<group>"; };
+ 		ADFD9DBB81D8F2028DAE6CF8 /* WebPStickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPStickerView.swift; sourceTree = "<group>"; };
+ 		B089B6570CCD50D105C035FA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+ 		B0F7533C5A9B419B29727C86 /* PhotoBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoBubbleView.swift; sourceTree = "<group>"; };
++		B58A2CBAF5AC48099C4CDDC8 /* CollectibleGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectibleGift.swift; sourceTree = "<group>"; };
+ 		B605DE4F9A80E15250C5D693 /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageBubbleView.swift; sourceTree = "<group>"; };
+ 		BABCBE66AF47816CA3518036 /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
+ 		BC230FDDDFAA063019744A0E /* StickerPickerLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerPickerLoader.swift; sourceTree = "<group>"; };
+@@ -205,6 +233,7 @@
+ 		CBAFC996C8EF743C7C598389 /* AudioVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioVisual.swift; sourceTree = "<group>"; };
+ 		CC83B10E8C4450B4414381A4 /* LottieAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LottieAnimationView.swift; sourceTree = "<group>"; };
+ 		CEA96A6FDE6FBC1F2054E82A /* QrLinkPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrLinkPublisher.swift; sourceTree = "<group>"; };
++		CF0ECA82760C37A803A1E329 /* GiftsLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftsLoader.swift; sourceTree = "<group>"; };
+ 		CFFF41E60C5477C20897CD00 /* MapSnapshotRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSnapshotRenderer.swift; sourceTree = "<group>"; };
+ 		D02F1B6E53745C3D7900554D /* StickerPickerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerPickerStore.swift; sourceTree = "<group>"; };
+ 		D479FDCEDD7792FC03E7DE03 /* VoiceNoteBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceNoteBubbleView.swift; sourceTree = "<group>"; };
+@@ -218,6 +247,7 @@
+ 		E09479749C40E78AD852AF8B /* MessageFormatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageFormatters.swift; sourceTree = "<group>"; };
+ 		E3496CF0F6E1D25422AF9DB0 /* StickerCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerCellView.swift; sourceTree = "<group>"; };
+ 		E58B862E5D64B739DD085735 /* AttachmentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentSheet.swift; sourceTree = "<group>"; };
++		E5DAD4E5AE0B5F8EDBEC6921 /* ContactsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsView.swift; sourceTree = "<group>"; };
+ 		E855E4C62401AD1CF41D1835 /* DaySeparatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySeparatorView.swift; sourceTree = "<group>"; };
+ 		EB5C5FEFC91B0D5FDF164032 /* TDClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TDClient.swift; sourceTree = "<group>"; };
+ 		ECA5A0C122ECD5BBB6EBBBBD /* AvatarVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarVisual.swift; sourceTree = "<group>"; };
+@@ -284,6 +314,8 @@
+ 				29C965D314FEDA10CE9863BE /* Accounts */,
+ 				BAA50B5855347906BB59F600 /* Auth */,
+ 				FDA1198062B03EEE2B0A5D0B /* Chats */,
++				4D7ABFC3DB9FFADAD7ECDA88 /* Gifts */,
++				C34DDC124575FAEF1F50EED6 /* Menu */,
+ 				A3B9163AAB681ADB71FC2C1A /* Messages */,
+ 				196CD8C5FE0F6403108D6AF9 /* Stickers */,
+ 			);
+@@ -316,6 +348,26 @@
+ 			path = Accounts;
+ 			sourceTree = "<group>";
+ 		};
++		4D7ABFC3DB9FFADAD7ECDA88 /* Gifts */ = {
++			isa = PBXGroup;
++			children = (
++				B58A2CBAF5AC48099C4CDDC8 /* CollectibleGift.swift */,
++				60540D2B59B621C6C58F7378 /* GiftAnimation.swift */,
++				420DCA309329D6227F7D5D22 /* GiftBackdropView.swift */,
++				3E1C0DF7E6D139732206184D /* GiftFaceNoteView.swift */,
++				91A319044523F3479A305CE9 /* GiftFaceStore.swift */,
++				5BC0AC40E39198AB97D5AB48 /* GiftFaceView.swift */,
++				2517D55FB4086499C5762F58 /* GiftHop.swift */,
++				62A6D19E869A45E77B29B3A8 /* GiftPageView.swift */,
++				A0F53FBA02A7E94EC6A00500 /* GiftPattern.swift */,
++				CF0ECA82760C37A803A1E329 /* GiftsLoader.swift */,
++				324279510E8B0EEE5321C42B /* GiftsStore.swift */,
++				9DD43B0C363A676C2FC3CB20 /* GiftsView.swift */,
++				4717D7DE60D11E0CDCC48EC3 /* WristTilt.swift */,
++			);
++			path = Gifts;
++			sourceTree = "<group>";
++		};
+ 		67CACE3D39996E520610926F = {
+ 			isa = PBXGroup;
+ 			children = (
+@@ -409,6 +461,15 @@
+ 			path = Auth;
+ 			sourceTree = "<group>";
+ 		};
++		C34DDC124575FAEF1F50EED6 /* Menu */ = {
++			isa = PBXGroup;
++			children = (
++				E5DAD4E5AE0B5F8EDBEC6921 /* ContactsView.swift */,
++				56C88A700A3DA5334EB26572 /* MenuView.swift */,
++			);
++			path = Menu;
++			sourceTree = "<group>";
++		};
+ 		FDA1198062B03EEE2B0A5D0B /* Chats */ = {
+ 			isa = PBXGroup;
+ 			children = (
+@@ -546,6 +607,8 @@
+ 				E48523AFA2E23409CC0C2C2C /* ChatRow.swift in Sources */,
+ 				7BF1C89F67290EBAF50900F8 /* ChatRowView.swift in Sources */,
+ 				04CEF3F9C267D8A7CEC5EC3C /* ClosedView.swift in Sources */,
++				65DA19A48686470BCD3E5F76 /* CollectibleGift.swift in Sources */,
++				9CBD242D70EF8DAE055DEB67 /* ContactsView.swift in Sources */,
+ 				EF499261BE49A6B1C7B3B1F4 /* ContentView.swift in Sources */,
+ 				FD5515DB22C571F4D3E5F5FA /* DaySeparatorView.swift in Sources */,
+ 				F5596A4EF4D2055B10B4A183 /* DocumentBubbleView.swift in Sources */,
+@@ -555,6 +618,17 @@
+ 				576608622AFF98B6FF84C161 /* ErrorView.swift in Sources */,
+ 				F8F834C103DB1A687BFD54B8 /* FolderPill.swift in Sources */,
+ 				EE2D34F61EAF165651914325 /* FolderPillBar.swift in Sources */,
++				93CDB0F3EDCA40DE61BBF2AF /* GiftAnimation.swift in Sources */,
++				17ADEFDE9703296B3E251868 /* GiftBackdropView.swift in Sources */,
++				D36EF32B7F6B4B88965F5538 /* GiftFaceNoteView.swift in Sources */,
++				2B02AF123B7B656D176B5C9C /* GiftFaceStore.swift in Sources */,
++				2C3E07366406623768F49AF5 /* GiftFaceView.swift in Sources */,
++				161C5544954778E6F31AFD1F /* GiftHop.swift in Sources */,
++				35486053127038786A06EF79 /* GiftPageView.swift in Sources */,
++				F96FE4C7947C5115E428F6A0 /* GiftPattern.swift in Sources */,
++				B4A053B0D7B645C20EB9DB83 /* GiftsLoader.swift in Sources */,
++				AC17A982CF54F1533DF556BC /* GiftsStore.swift in Sources */,
++				E252940B050C515618C128A2 /* GiftsView.swift in Sources */,
+ 				D1082945B5785B08F820FB78 /* LoadingView.swift in Sources */,
+ 				9FC324F2FEBBDF3C24360CA3 /* LocationBubbleView.swift in Sources */,
+ 				6E676E1D3C5066A6590C725C /* LocationProvider.swift in Sources */,
+@@ -563,6 +637,7 @@
+ 				C2FC5C2F1B11E8B83F7FF203 /* LocationVisual.swift in Sources */,
+ 				11F6B5A10EFBBAFB10C8DBFE /* LottieAnimationView.swift in Sources */,
+ 				C62226963E54795B2808A52C /* MapSnapshotRenderer.swift in Sources */,
++				600CB0007007D261B70CC398 /* MenuView.swift in Sources */,
+ 				6A7C61DC675315A5928461BC /* MessageBubbleView.swift in Sources */,
+ 				39A386FFBD00EEE14B2B33D5 /* MessageFormatters.swift in Sources */,
+ 				DC1BB1D3B075945C5668EC61 /* MessageListView.swift in Sources */,
+@@ -616,6 +691,7 @@
+ 				C3AD58C53B02CCF230E13BC2 /* WaveformBars.swift in Sources */,
+ 				00786742690F94371FB93353 /* WaveformPacker.swift in Sources */,
+ 				69AC5285D7EC946091521E65 /* WebPStickerView.swift in Sources */,
++				256977B8C70256D3BFCB6D8E /* WristTilt.swift in Sources */,
+ 				9D232B81EAE7720972261B34 /* tgwatchApp.swift in Sources */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
